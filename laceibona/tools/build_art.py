@@ -47,10 +47,16 @@ QUALITY = 88
 # Shown under the illustration on each bird's card; the full text is in Credits.
 CREDIT = ("Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), "
           "in the style of Japanese kachō-e woodblock prints. "
-          "Selection and retouching: Guillermo Durán.")
+          "Selection and retouching: Guillermo Durán. Public domain (CC0).")
 
 LIBRARY_CREDIT = ("Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, "
                   "via HABirdDashboard (MIT).")
+# The same lines in Spanish, for the page's Spanish version (manifest "credit_es").
+CREDIT_ES = ("Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), "
+             "al estilo de los grabados japoneses kachō-e. "
+             "Selección y retoque: Guillermo Durán. Dominio público (CC0).")
+LIBRARY_CREDIT_ES = ("Ilustración kachō-e de la biblioteca AvianVisitors de Teddy Warner y sus colaboradores, "
+                     "vía HABirdDashboard (MIT).")
 
 # BirdWeather name -> the name the illustration is filed under.
 ALIASES = {
@@ -130,8 +136,8 @@ def main() -> None:
     library = {stem: p for stem, p in library.items() if NAME.match(stem + ".png")[1] in wanted}
     BIRDS.mkdir(parents=True, exist_ok=True)
 
-    jobs = {stem: (p, "library", LIBRARY_CREDIT) for stem, p in library.items()}
-    jobs.update({stem: (p, "laceibona", CREDIT) for stem, p in ours.items()})
+    jobs = {stem: (p, "library", (LIBRARY_CREDIT, LIBRARY_CREDIT_ES)) for stem, p in library.items()}
+    jobs.update({stem: (p, "laceibona", (CREDIT, CREDIT_ES)) for stem, p in ours.items()})
 
     # CACHE (outside site/) records which PNG, and which version of it, each WebP came from.
     try:
@@ -158,7 +164,7 @@ def main() -> None:
     for stem in sorted(jobs):
         _, source, credit = jobs[stem]
         dst = BIRDS / (stem + ".webp")
-        manifest["birds/" + dst.name] = {"source": source, "url": "", "credit": credit}
+        manifest["birds/" + dst.name] = {"source": source, "url": "", "credit": credit[0], "credit_es": credit[1]}
         size += dst.stat().st_size
     for f in BIRDS.iterdir():                    # drop anything whose PNG is gone
         if f.suffix != ".webp" or f.stem not in jobs:

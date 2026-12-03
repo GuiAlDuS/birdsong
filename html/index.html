@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Birds at La Ceibona</title>
+<title>Aves de La Ceibona</title>
 <style>
 /* IM Fell English, by Igino Marini, SIL Open Font Licence (fonts/OFL.txt). Served from this container. */
 @font-face{font-family:"IM Fell English";src:url(fonts/IMFeENrm28P.ttf) format("truetype");font-style:normal;font-display:swap}
@@ -220,16 +220,16 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
 <body>
 <header>
   <div>
-    <h1>Birds at La Ceibona<span class="place">Mojón de Esparza, Puntarenas, Costa Rica</span></h1>
-    <p id="tagline">Monitoring birds on a Raspberry Pi and BirdNET since <span style="white-space:nowrap">14 November 2026</span>.</p>
-    <p id="sub"><span id="subDate">Listening…</span><span id="subTotals"></span></p>
+    <h1><span data-t="siteTitle">Aves de La Ceibona</span><span class="place">Mojón de Esparza, Puntarenas, Costa Rica</span></h1>
+    <p id="tagline"><span data-lang="es">Monitoreo de aves con una Raspberry Pi y BirdNET desde el <span style="white-space:nowrap">14 de noviembre de 2026</span>.</span><span data-lang="en" hidden>Monitoring birds on a Raspberry Pi and BirdNET since <span style="white-space:nowrap">14 November 2026</span>.</span></p>
+    <p id="sub"><span id="subDate" data-t="listening">Escuchando…</span><span id="subTotals"></span></p>
   </div>
-  <div id="plateno"><span id="pl"></span><span id="pageLinks"><button id="openAbout">About</button></span></div>
-  <nav aria-label="Period">
-    <button data-p="today" aria-pressed="false">Today</button>
-    <button data-p="week" aria-pressed="true">Seven days</button>
-    <button data-p="month" aria-pressed="false">Thirty days</button>
-    <button data-p="all" aria-pressed="false">Since records began</button>
+  <div id="plateno"><span id="pl"></span><span id="pageLinks"><button id="openAbout" data-t="about">Acerca de</button><button id="langSwitch" lang="en">English</button></span></div>
+  <nav aria-label="Periodo">
+    <button data-p="today" aria-pressed="false" data-t="today">Hoy</button>
+    <button data-p="week" aria-pressed="true" data-t="week">Siete días</button>
+    <button data-p="month" aria-pressed="false" data-t="month">Treinta días</button>
+    <button data-p="all" aria-pressed="false" data-t="all">Desde el inicio</button>
   </nav>
   <p id="notice"></p>
 </header>
@@ -243,10 +243,10 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
       <p id="latestWhen"></p>
     </div>
   </div>
-  <div id="plate"><div id="status"><span id="statusText">Preparing the plate…</span><span id="load" aria-hidden="true"><i></i></span></div></div>
-  <p id="caption">Each bird is drawn in proportion to how often it was heard. Select one to see its plate and its hours.</p>
+  <div id="plate"><div id="status"><span id="statusText" data-t="preparing">Preparando la lámina…</span><span id="load" aria-hidden="true"><i></i></span></div></div>
+  <p id="caption" data-t="caption">Cada ave está dibujada en proporción a cuántas veces se escuchó. Elija una para ver su ficha y sus horas.</p>
   <section>
-    <h2>Index of species</h2>
+    <h2 data-t="indexTitle">Índice de especies</h2>
     <ol id="index"></ol>
   </section>
 </main>
@@ -255,13 +255,13 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
 <div id="tip" role="status"></div>
 
 <dialog id="detail">
-  <button class="close" data-close>Close</button>
+  <button class="close" data-close data-t="close">Cerrar</button>
   <div id="card">
     <div>
       <figure><img id="dImg" alt=""><figcaption id="dCredit"></figcaption></figure>
       <div id="dRecWrap" hidden>
-        <p class="small">Latest recordings</p>
-        <img id="spec" alt="Spectrogram of the latest recording" hidden>
+        <p class="small" data-t="latestRecs">Grabaciones recientes</p>
+        <img id="spec" alt="" hidden>
         <ol id="recs"></ol>
         <audio id="player" preload="none"></audio>
       </div>
@@ -275,28 +275,36 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
       <div id="dHoursWrap" hidden>
         <p class="small" id="dHoursLabel">Calls by hour of the day</p>
         <div class="bars" id="hours"></div>
-        <div class="barlab"><span>midnight</span><span>6</span><span>noon</span><span>18</span><span>24</span></div>
+        <div class="barlab"><span data-t="midnight">medianoche</span><span>6</span><span data-t="noon">mediodía</span><span>18</span><span>24</span></div>
       </div>
       <div id="dTrendWrap" hidden>
-        <p class="small">Calls each day, the last thirty days</p>
+        <p class="small" data-t="trendLabel">Cantos por día, últimos treinta días</p>
         <div class="bars" id="trend"></div>
-        <div class="barlab"><span id="trendFrom"></span><span>today</span></div>
+        <div class="barlab"><span id="trendFrom"></span><span data-t="todayWord">hoy</span></div>
       </div>
 
-      <p class="small" id="altLabel">Other plates of this species</p>
+      <p class="small" id="altLabel" data-t="otherPlates">Otras láminas de esta especie</p>
       <div id="alts"></div>
     </div>
   </div>
 </dialog>
 
 <dialog id="about">
-  <button class="close" data-close>Close</button>
-  <h3>About</h3>
+  <button class="close" data-close data-t="close">Cerrar</button>
+  <h3 data-t="about">Acerca de</h3>
   <img id="aboutBird" src="art/artwork/classic/birds/momotus-lessonii.webp" alt="" loading="lazy">
+  <div data-lang="es">
+  <p>Las aves que escucha la estación BirdNET-Pi de La Ceibona, dibujadas en una sola lámina. Las detecciones vienen de la <a href="https://app.birdweather.com/stations/32084" target="_blank" rel="noopener">estación 32084</a> de BirdWeather, que es pública, y se consultan cada minuto.</p>
+  <p class="credits">Ilustraciones para La Ceibona generadas con IA (Google Gemini 2.5 Flash Image) con el proceso de <a href="https://github.com/adamoberley/HABirdDashboard" target="_blank" rel="noopener">HABirdDashboard</a> (basado en <a href="https://github.com/Twarner491/AvianVisitors" target="_blank" rel="noopener">AvianVisitors</a> de Teddy Warner), al estilo de los grabados japoneses kach&#333;-e de dominio público (Ohara Koson y otros; Rijksmuseum, vía Wikimedia Commons); fotos de referencia de Wikipedia. Notas de especies, selección y retoque: Guillermo Dur&aacute;n. Son de dominio público (CC0): <a href="https://github.com/GuiAlDuS/laceibona-aves-ilustraciones" target="_blank" rel="noopener">descárguelas</a>.</p>
+  <p class="credits">Las especies no dibujadas para La Ceibona usan la biblioteca kach&#333;-e de AvianVisitors y sus colaboradores, distribuida con HABirdDashboard (MIT). Otras láminas: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> de Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) y Wikimedia Commons. Descripciones de Wikipedia, CC BY-SA. Nombres en español de BirdNET, vía BirdWeather. Tipografía IM Fell English, SIL OFL.</p>
+  <p class="credits">Hecho con <a href="https://github.com/dopeytree/birdsong" target="_blank" rel="noopener">Birdsong</a> v0.42 de <a href="https://ed-stone.co.uk" target="_blank" rel="noopener">Ed Stone</a> (MIT). <a href="https://github.com/GuiAlDuS/birdsong" target="_blank" rel="noopener">Código de este sitio</a>.</p>
+  </div>
+  <div data-lang="en" hidden>
   <p>The birds heard by the BirdNET-Pi station at La Ceibona, drawn as one plate. Detections come from public BirdWeather <a href="https://app.birdweather.com/stations/32084" target="_blank" rel="noopener">station 32084</a> and are checked every minute.</p>
   <p class="credits">Illustrations for La Ceibona generated with AI (Google Gemini 2.5 Flash Image) using the <a href="https://github.com/adamoberley/HABirdDashboard" target="_blank" rel="noopener">HABirdDashboard</a> pipeline (based on Teddy Warner&rsquo;s <a href="https://github.com/Twarner491/AvianVisitors" target="_blank" rel="noopener">AvianVisitors</a>), in the style of public-domain Japanese kach&#333;-e woodblock prints (Ohara Koson and others; Rijksmuseum, via Wikimedia Commons); reference photos from Wikipedia. Species notes, selection and retouching: Guillermo Dur&aacute;n. They are in the public domain (CC0): <a href="https://github.com/GuiAlDuS/laceibona-aves-ilustraciones" target="_blank" rel="noopener">download them</a>.</p>
-  <p class="credits">Species not drawn for La Ceibona use the kach&#333;-e library of AvianVisitors and its artwork contributors, as distributed with HABirdDashboard (MIT). Any other plates: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> by Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) and Wikimedia Commons. Descriptions from Wikipedia, CC BY-SA. Typeface IM Fell English, SIL OFL.</p>
+  <p class="credits">Species not drawn for La Ceibona use the kach&#333;-e library of AvianVisitors and its artwork contributors, as distributed with HABirdDashboard (MIT). Any other plates: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> by Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) and Wikimedia Commons. Descriptions from Wikipedia, CC BY-SA. Spanish names from BirdNET, via BirdWeather. Typeface IM Fell English, SIL OFL.</p>
   <p class="credits">Made with <a href="https://github.com/dopeytree/birdsong" target="_blank" rel="noopener">Birdsong</a> v0.42 by <a href="https://ed-stone.co.uk" target="_blank" rel="noopener">Ed Stone</a> (MIT). <a href="https://github.com/GuiAlDuS/birdsong" target="_blank" rel="noopener">This site&rsquo;s code</a>.</p>
+  </div>
 </dialog>
 
 <script>
@@ -308,6 +316,109 @@ const CONFIG = {
   server: "",          // BirdNET-Go address, e.g. "http://192.168.1.50:8080". Empty = same address as this page (proxy).
   refreshSeconds: 60,  // how often to ask BirdNET-Go for new detections
   maxOnPlate: 60       // most species drawn on the plate; the rest appear in the index only
+};
+
+/* ===================================================================
+   La Ceibona: the page in Spanish (the default) and English. ?lang=en or
+   ?lang=es picks one for a single visit; the switch in the heading remembers
+   the choice in this browser. English keeps Birdsong's own wording.
+   =================================================================== */
+const LANG = (() => {
+  const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+  if (q === "es" || q === "en") return q;
+  try { const v = JSON.parse(localStorage.getItem("birdplate.lang")); if (v === "es" || v === "en") return v; } catch (e) {}
+  return "es";
+})();
+const ES = LANG === "es";
+const LOCALE = ES ? "es-CR" : undefined;   // English keeps the browser's own date and number style, as upstream
+const SEASON_ES = { spring: "primavera", summer: "verano", autumn: "otoño", fall: "otoño", winter: "invierno" };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const STRINGS = {
+  es: {
+    siteTitle: "Aves de La Ceibona", listening: "Escuchando…", periodLabel: "Periodo",
+    today: "Hoy", week: "Siete días", month: "Treinta días", all: "Desde el inicio",
+    about: "Acerca de", close: "Cerrar", preparing: "Preparando la lámina…",
+    preparingN: (n, m) => "Preparando la lámina… " + n + " de " + m,
+    caption: "Cada ave está dibujada en proporción a cuántas veces se escuchó. Elija una para ver su ficha y sus horas.",
+    indexTitle: "Índice de especies", latestRecs: "Grabaciones recientes",
+    specAlt: "Espectrograma de la grabación más reciente", midnight: "medianoche", noon: "mediodía",
+    trendLabel: "Cantos por día, últimos treinta días", todayWord: "hoy", otherPlates: "Otras láminas de esta especie",
+    span: (p, d) => ({ today: cap(d), week: "Los siete días hasta el " + d, month: "Los treinta días hasta el " + d, all: "Todos los días registrados, hasta el " + d })[p],
+    totals: (n, c) => n + " especies, " + c + ".", plate: "Lámina", dayOf: (d, y) => "Día " + d + " de " + y,
+    noPlate: "(sin lámina)", unnamed: "Sin nombre",
+    noStation: "Aún no hay estación.", noAnswer: n => n + " no respondió.",
+    bwUnreachable: "No se pudo conectar con BirdWeather.", sampleInstead: "Se muestra una lámina de ejemplo.",
+    waiting: n => "Esperando a " + n + ". Mientras tanto, se muestra una lámina de ejemplo.",
+    isSample: "Esta es una lámina de ejemplo, no la de la estación.",
+    bwError: s => "BirdWeather respondió con el error " + s + ".",
+    bwUnreadable: (st, m) => "No se pudo leer la estación " + st + " de BirdWeather (" + m + "). Revise el número de la estación y que sea pública.",
+    bwNoStation: st => "BirdWeather no tiene una estación pública " + st + ".",
+    nothingToday: "Todavía no se ha escuchado nada hoy. La lámina se llena a medida que cantan las aves. <button id='wk'>Ver los últimos siete días</button>",
+    noDetections: "No hay detecciones en este periodo.", asking: "Consultando la estación…", nothingYet: "Todavía no se ha escuchado nada.",
+    over: { today: "hoy", week: "en siete días", month: "en treinta días", all: "desde el inicio" },
+    plateOf: n => "Lámina de " + n, viewSource: "Ver la fuente", noPlateFound: "No se encontró una lámina para esta especie.",
+    anotherPlate: "Otra lámina",
+    hoursToday: "Cantos por hora, hoy", hoursPeriod: "Cantos por hora del día, en este periodo", hoursWeek: "Cantos por hora del día, últimos siete días",
+    in100: " de 100", heard: "Escuchada", firstHeard: "Primera vez", lastHeard: "Última vez",
+    surest: "Identificación más segura", usual: "Confianza habitual", known: "En esta estación",
+    knownDays: n => n === 1 ? "desde ayer" : "desde hace " + n.toLocaleString(LOCALE) + " días",
+    family: "Familia", order: "Orden", standing: "Presencia",
+    rarity: { very_common: "Muy común aquí en esta época", common: "Común aquí en esta época", uncommon: "Poco común aquí en esta época", rare: "Rara aquí en esta época", very_rare: "Muy rara aquí en esta época" },
+    newHere: "Nueva en esta estación.", firstYear: "La primera del año.",
+    firstSeason: s => "La primera " + (SEASON_ES[s] ? "de la " + SEASON_ES[s] : "de la temporada") + ".",
+    today1: "hoy", todayAt: tm => "hoy a las " + tm,
+    play: "Escuchar", stop: "Detener", playFrom: (d, tm) => "Escuchar la grabación del " + d + " a las " + tm,
+    after: who => "Según " + who + ". ", fugleramme: "Recorte del proyecto Fugleramme, CC BY-SA 4.0.",
+    sameGenus: " Una lámina del mismo género.", sameFamily: " Una lámina de la misma familia.",
+    photoNoPlate: n => "No se encontró una lámina grabada. Fotografía de " + n + ".", photoBy: n => "Fotografía de " + n + ".",
+    call: n => n === 1 ? " canto" : " cantos"
+  },
+  en: {
+    siteTitle: "Birds at La Ceibona", listening: "Listening…", periodLabel: "Period",
+    today: "Today", week: "Seven days", month: "Thirty days", all: "Since records began",
+    about: "About", close: "Close", preparing: "Preparing the plate…",
+    preparingN: (n, m) => "Preparing the plate… " + n + " of " + m,
+    caption: "Each bird is drawn in proportion to how often it was heard. Select one to see its plate and its hours.",
+    indexTitle: "Index of species", latestRecs: "Latest recordings",
+    specAlt: "Spectrogram of the latest recording", midnight: "midnight", noon: "noon",
+    trendLabel: "Calls each day, the last thirty days", todayWord: "today", otherPlates: "Other plates of this species",
+    span: (p, d) => ({ today: d, week: "The seven days to " + d, month: "The thirty days to " + d, all: "Every day on record, to " + d })[p],
+    totals: (n, c) => n + " species from " + c + ".", plate: "Plate", dayOf: (d, y) => "Day " + d + " of " + y,
+    noPlate: "(no plate)", unnamed: "Unnamed",
+    noStation: "No station yet.", noAnswer: n => n + " did not answer" + (server ? " at " + server : "") + ".",
+    bwUnreachable: "BirdWeather could not be reached" + "", sampleInstead: "Showing a sample plate instead.",
+    waiting: n => "Waiting on " + n + (server ? " at " + server : "") + ". Showing a sample plate meanwhile.",
+    isSample: "This is a sample plate, not your station.",
+    bwError: s => "BirdWeather answered with error " + s + ".",
+    bwUnreadable: (st, m) => "BirdWeather station " + st + " could not be read (" + m + "). Check the station number, and that the station is public.",
+    bwNoStation: st => "BirdWeather has no public station " + st + ".",
+    nothingToday: "Nothing heard yet today. The plate fills in as birds call. <button id='wk'>Look at the last seven days</button>",
+    noDetections: "No detections in this period.", asking: "Asking the station…", nothingYet: "Nothing heard yet.",
+    over: { today: "today", week: "over seven days", month: "over thirty days", all: "since records began" },
+    plateOf: n => "Plate of " + n, viewSource: "View the source", noPlateFound: "No plate has been found for this species.",
+    anotherPlate: "Another plate",
+    hoursToday: "Calls by hour, today", hoursPeriod: "Calls by hour of the day, over this period", hoursWeek: "Calls by hour of the day, the last seven days",
+    in100: " in 100", heard: "Heard", firstHeard: "First heard", lastHeard: "Last heard",
+    surest: "Surest identification", usual: "Usual confidence", known: "Known at this station",
+    knownDays: n => n === 1 ? "since yesterday" : "for " + n.toLocaleString() + " days",
+    family: "Family", order: "Order", standing: "Standing",
+    rarity: { very_common: "Very common here at this season", common: "Common here at this season", uncommon: "Uncommon here at this season", rare: "Rare here at this season", very_rare: "Very rare here at this season" },
+    newHere: "New to this station.", firstYear: "The first of the year.",
+    firstSeason: s => "The first of the " + (s || "season") + ".",
+    today1: "today", todayAt: tm => "today at " + tm,
+    play: "Play", stop: "Stop", playFrom: (d, tm) => "Play the recording from " + d + " at " + tm,
+    after: who => "After " + who + ". ", fugleramme: "Cut-out from the Fugleramme project, CC BY-SA 4.0.",
+    sameGenus: " A plate of the same genus.", sameFamily: " A plate of the same family.",
+    photoNoPlate: n => "No engraved plate found. Photograph supplied by " + n + ".", photoBy: n => "Photograph supplied by " + n + ".",
+    call: n => n === 1 ? " call" : " calls"
+  }
+};
+const t = (k, ...a) => { const v = STRINGS[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+/* A species' Spanish name, as BirdWeather gives it (BirdNET's list), without
+   the "(grupo ...)" BirdNET adds to some. Empty in English or when missing. */
+const esName = s => {
+  const n = ES ? (((s.translations || [])[0] || {}).commonName || "") : "";
+  return n && n !== s.scientificName ? n.replace(/\s*\(grupo [^)]*\)\s*$/, "") : "";
 };
 
 /* ===================================================================
@@ -395,7 +506,7 @@ async function loadFugleramme() {
       const who = ART_SOURCES[m[key].source] || (m[key].source || "").replace(/^./, c => c.toUpperCase());
       const src = base + "/artwork/classic/" + key;
       (FR.files[mm[1]] = FR.files[mm[1]] || []).push({ file: key, src, large: src, page: m[key].url || "", ready: true,
-        credit: m[key].credit || ((who ? "After " + who + ". " : "") + "Cut-out from the Fugleramme project, CC BY-SA 4.0.") });
+        credit: (ES && m[key].credit_es) || m[key].credit || ((who ? t("after", who) : "") + t("fugleramme")) });
     }
     for (const k in alias) if (!(k in FR.alias)) FR.alias[k] = alias[k];
     FR.ok = true;
@@ -447,7 +558,7 @@ const PAGE_PARTS = ["title", "date", "totals", "number", "periods", "plate", "in
 const BIRD_PARTS = ["name", "sci", "time", "count"];   // time belongs to the latest bird, count to top and rare
 const PARTS = [...PAGE_PARTS, ...BIRD_PARTS, "mark"];   // mark: the dot on the creature heard last
 const SINGLE = { latest: "Latest bird", top: "Top", rare: "Rare" };
-const OVER = { today: "today", week: "over seven days", month: "over thirty days", all: "since records began" };
+const OVER = t("over");
 const view = (params.get("view") || "").toLowerCase();
 const opt = {};
 for (const p of PAGE_PARTS) opt[p] = store.get("show." + p, true);
@@ -510,14 +621,14 @@ const withDay = (v, day) => {
 function clockTime(v) {
   const d = new Date(String(v || "").replace(" ", "T"));
   if (isNaN(d)) return String(v || "").replace(/(\d{1,2}:\d{2}):\d{2}/, "$1").trim();
-  const t = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  return ymd(d) === ymd(new Date()) ? t : d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + ", " + t;
+  const t = d.toLocaleTimeString(LOCALE, { hour: "numeric", minute: "2-digit" });
+  return ymd(d) === ymd(new Date()) ? t : d.toLocaleDateString(LOCALE, { day: "numeric", month: "short" }) + ", " + t;
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d; };
-const longDate = d => d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-const calls = n => n.toLocaleString() + (n === 1 ? " call" : " calls");
+const longDate = d => d.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const calls = n => n.toLocaleString(LOCALE) + t("call", n);
 function roman(n) { const t = [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; let s = ""; for (const [v, r] of t) while (n >= v) { s += r; n -= v; } return s; }
 function when(s) {
   if (!s) return "";
@@ -525,9 +636,9 @@ function when(s) {
   const d = new Date(dateOnly ? s + "T12:00" : String(s).replace(" ", "T"));
   if (isNaN(d)) return String(s);
   const sameDay = ymd(d) === ymd(new Date());
-  if (dateOnly) return sameDay ? "today" : d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
-  const time = d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-  return sameDay ? "today at " + time : d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) + (/\d:\d/.test(s) ? ", " + time : "");
+  if (dateOnly) return sameDay ? t("today1") : d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+  const time = d.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
+  return sameDay ? t("todayAt", time) : d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" }) + (/\d:\d/.test(s) ? ", " + time : "");
 }
 
 /* ===================================================================
@@ -597,9 +708,9 @@ const BW = { checked: false, since: "", tz: "" };
 
 async function gql(query, variables, ms) {
   const r = await askFor(SOURCE.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ query, variables }) }, ms);
-  if (!r.ok) throw new Error("BirdWeather answered with error " + r.status + ".");
+  if (!r.ok) throw new Error(t("bwError", r.status));
   const j = await r.json();
-  if (j.errors && j.errors.length) throw new Error("BirdWeather station " + SOURCE.bw + " could not be read (" + (j.errors[0].message || "query refused") + "). Check the station number, and that the station is public.");
+  if (j.errors && j.errors.length) throw new Error(t("bwUnreadable", SOURCE.bw, j.errors[0].message || "query refused"));
   return j.data || {};
 }
 
@@ -628,14 +739,14 @@ function bwLocal(key) {
 async function fetchSpeciesBW(ms) {
   if (!BW.checked) {   // once: confirms the station exists and is public, and finds when its records begin
     const d = await gql("query($id:ID!){station(id:$id){earliestDetectionAt timezone}}", { id: SOURCE.bw }, ms);
-    if (!d.station) throw new Error("BirdWeather has no public station " + SOURCE.bw + ".");
+    if (!d.station) throw new Error(t("bwNoStation", SOURCE.bw));
     BW.since = bwDate(d.station.earliestDetectionAt); BW.tz = d.station.timezone || ""; BW.checked = true;
   }
-  const d = await gql("query($ids:[ID!],$p:InputDuration){topSpecies(stationIds:$ids,period:$p,limit:500){count speciesId species{commonName scientificName thumbnailUrl}}}",
+  const d = await gql("query($ids:[ID!],$p:InputDuration){topSpecies(stationIds:$ids,period:$p,limit:500){count speciesId species{commonName scientificName thumbnailUrl" + (ES ? ' translations(locale:"es"){... on SpeciesTranslation{commonName}}' : "") + "}}}",
     { ids: [SOURCE.bw], p: bwPeriod(period) }, ms);
   return (d.topSpecies || []).map(o => {
     const s = o.species || {};
-    return { sci: s.scientificName || "", common: s.commonName || s.scientificName || "Unnamed", count: Number(o.count || 0), bwId: o.speciesId,
+    return { sci: s.scientificName || "", common: esName(s) || s.commonName || s.scientificName || t("unnamed"), count: Number(o.count || 0), bwId: o.speciesId,
       first: "", last: "", hourly: null, maxConf: 0, avgConf: 0, daysKnown: 0, thumb: s.thumbnailUrl || "" };
   }).filter(s => s.sci && s.count > 0 && notHidden(s)).sort((a, b) => b.count - a.count);
 }
@@ -762,8 +873,8 @@ async function commonsPlates(sci, common) {
   const cached = store.get(key);
   if (cached && Date.now() - cached.t < 30 * 864e5) return cached.v;
   const genus = sci.split(/\s+/)[0], family = FAMILY[genus] || "";
-  const asked = [[sci, ""], [genus, " A plate of the same genus."]];
-  if (family) asked.push([family, " A plate of the same family."]);
+  const asked = [[sci, ""], [genus, t("sameGenus")]];
+  if (family) asked.push([family, t("sameFamily")]);
   let v = [];
   try {
     for (const [name, kin] of asked) {
@@ -787,7 +898,7 @@ async function choosePlates(sp) {
   if (kb.length) return [kb[0]];
   const c = await commonsPlates(sp.sci, sp.common);
   if (c.length) return c.slice(0, 6);
-  if (sp.thumb) return [{ src: sp.thumb, large: sp.thumb, photo: true, credit: "No engraved plate found. Photograph supplied by " + SOURCE.name + "." }];
+  if (sp.thumb) return [{ src: sp.thumb, large: sp.thumb, photo: true, credit: t("photoNoPlate", SOURCE.name) }];
   return [];
 }
 
@@ -917,7 +1028,7 @@ async function makeFigure(sp, plates) {
   if (whole) { whole.img.alt = ""; return { el: whole.img, aspect: whole.img.naturalWidth / whole.img.naturalHeight, plate: whole.plate, whole: true }; }
   const ph = plates.find(p => p.photo), photo = (ph && ph.src) || sp.thumb;
   if (photo) {
-    try { const img = await loadImage(photo, false); img.alt = ""; return { el: img, aspect: img.naturalWidth / img.naturalHeight, plate: ph || { src: photo, large: photo, photo: true, credit: "Photograph supplied by " + SOURCE.name + "." } }; } catch (e) {}
+    try { const img = await loadImage(photo, false); img.alt = ""; return { el: img, aspect: img.naturalWidth / img.naturalHeight, plate: ph || { src: photo, large: photo, photo: true, credit: t("photoBy", SOURCE.name) } }; } catch (e) {}
   }
   const el = document.createElement("span"); el.textContent = sp.common; return { el, aspect: 1.7, blank: true, plate: null };
 }
@@ -1058,12 +1169,12 @@ async function pool(list, n, fn) {
    =================================================================== */
 function renderHeading() {
   const now = new Date(), total = species.reduce((a, s) => a + s.count, 0);
-  const span = { today: longDate(now), week: "The seven days to " + longDate(now), month: "The thirty days to " + longDate(now), all: "Every day on record, to " + longDate(now) }[period];
+  const span = t("span", period, longDate(now));
   $("#subDate").textContent = span + ".";
-  $("#subTotals").textContent = species.length ? species.length + " species from " + calls(total) + "." : "";
+  $("#subTotals").textContent = species.length ? t("totals", species.length, calls(total)) : "";
   const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
-  $("#pl").textContent = "Plate " + roman(doy);
-  $("#pl").title = "Day " + doy + " of " + now.getFullYear();
+  $("#pl").textContent = t("plate") + " " + roman(doy);
+  $("#pl").title = t("dayOf", doy, now.getFullYear());
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === period)));
 }
 
@@ -1080,7 +1191,7 @@ function renderIndex() {
   $("#index").replaceChildren(...listed().map(sp => {
     const li = document.createElement("li"), b = document.createElement("button"), f = figures.get(sp.sci);
     if (sp.sci === newest) li.className = "newest";
-    b.innerHTML = '<span class="c">' + esc(sp.common) + (f && f.blank ? ' <span class="x">(no plate)</span>' : "") + '</span><span class="n">' + sp.count.toLocaleString() + "</span>";
+    b.innerHTML = '<span class="c">' + esc(sp.common) + (f && f.blank ? ' <span class="x">' + t("noPlate") + '</span>' : "") + '</span><span class="n">' + sp.count.toLocaleString(LOCALE) + "</span>";
     b.title = sp.sci; b.addEventListener("click", () => openDetail(sp)); li.append(b); return li;
   }));
   sizeIndex();
@@ -1122,12 +1233,12 @@ const PATIENCE = 2000;
 const ASK_LIMIT = 45000;
 
 function noStation(e) {
-  const msg = !SOURCE.set ? "No station yet."
-    : e && e.name === "AbortError" ? SOURCE.name + " did not answer" + (server ? " at " + server : "") + "."
+  const msg = !SOURCE.set ? t("noStation")
+    : e && e.name === "AbortError" ? t("noAnswer", SOURCE.name)
     : !(e instanceof TypeError) ? e.message
-    : SOURCE.bw ? "BirdWeather could not be reached" + (SOURCE.endpoint === "graphql" ? " through this page's address" : "") + "."
+    : SOURCE.bw ? (ES ? t("bwUnreachable") : "BirdWeather could not be reached" + (SOURCE.endpoint === "graphql" ? " through this page's address" : "") + ".")
     : "BirdNET-Go could not be reached" + (server ? " at " + server : " through this page's address") + ".";
-  $("#notice").textContent = msg + " Showing a sample plate instead.";
+  $("#notice").textContent = msg + " " + t("sampleInstead");
 }
 
 async function refresh(initial) {
@@ -1139,14 +1250,14 @@ async function refresh(initial) {
       if (!species.length && !forcedDemo) {
         const answered = await Promise.race([ask.then(r => ({ r })), wait(PATIENCE)]);
         if (!answered) {   // nothing yet: something to look at, and the asking continues
-          $("#notice").textContent = "Waiting on " + SOURCE.name + (server ? " at " + server : "") + ". Showing a sample plate meanwhile.";
+          $("#notice").textContent = t("waiting", SOURCE.name);
           demo = true;            // so a card opened meanwhile knows these birds are invented
           await draw(sample(1));
         }
       }
       rows = await ask;
       demo = forcedDemo;   // a station that has come back is no longer a sample
-      $("#notice").textContent = demo ? "This is a sample plate, not your station." : "";
+      $("#notice").textContent = demo ? t("isSample") : "";
     }
     catch (e) {
       if (!initial && species.length && !demo) { busy = false; return; }   // keep what we have through a hiccup
@@ -1162,14 +1273,14 @@ async function refresh(initial) {
     renderHeading();
     if (!rows.length) {
       for (const [, f] of figures) f.button.remove();
-      statusEl.innerHTML = period === "today" ? "Nothing heard yet today. The plate fills in as birds call. <button id='wk'>Look at the last seven days</button>" : "No detections in this period.";
+      statusEl.innerHTML = period === "today" ? t("nothingToday") : t("noDetections");
       const wk = $("#wk"); if (wk) wk.addEventListener("click", () => setPeriod("week"));
       renderIndex(); busy = false; return;
     }
     const top = opt.plate ? plateList() : [], missing = top.filter(s => !figures.has(s.sci));
     let done = 0;
-    if (missing.length > 3) statusEl.textContent = "Preparing the plate…";
-    await pool(top, 6, async sp => { await ensureFigure(sp); if (missing.length > 3 && !figures.get(sp.sci).button.isConnected) statusEl.textContent = "Preparing the plate… " + (++done) + " of " + missing.length; });
+    if (missing.length > 3) statusEl.textContent = t("preparing");
+    await pool(top, 6, async sp => { await ensureFigure(sp); if (missing.length > 3 && !figures.get(sp.sci).button.isConnected) statusEl.textContent = t("preparingN", ++done, missing.length); });
     statusEl.textContent = "";
     renderIndex(); layout(); renderLatest();
   } finally { busy = false; drainRedraw(); }
@@ -1204,15 +1315,15 @@ async function draw(rows) {
   renderHeading();
   if (!rows.length) {
     for (const [, f] of figures) f.button.remove();
-    setStatus(period === "today" ? "Nothing heard yet today. The plate fills in as birds call. <button id='wk'>Look at the last seven days</button>" : "No detections in this period.");
+    setStatus(period === "today" ? t("nothingToday") : t("noDetections"));
     const wk = $("#wk"); if (wk) wk.addEventListener("click", () => setPeriod("week"));
     renderIndex(); return;
   }
   const top = opt.plate ? listed().slice(0, CONFIG.maxOnPlate) : [], missing = top.filter(s => !figures.has(s.sci));
   let done = 0;
   const waiting = missing.length > 3;
-  if (waiting) setStatus("Preparing the plate…", 0);
-  await pool(top, 6, async sp => { await ensureFigure(sp); if (waiting && !figures.get(sp.sci).button.isConnected) setStatus("Preparing the plate… " + (++done) + " of " + missing.length, done / missing.length); });
+  if (waiting) setStatus(t("preparing"), 0);
+  await pool(top, 6, async sp => { await ensureFigure(sp); if (waiting && !figures.get(sp.sci).button.isConnected) setStatus(t("preparingN", ++done, missing.length), done / missing.length); });
   setStatus("");
   renderIndex(); layout(); renderLatest();
 }
@@ -1222,7 +1333,7 @@ function setPeriod(p) {
   for (const [, f] of figures) { f.button.classList.remove("in"); }
   // the birds of the period just left have been faded out, so say what is
   // happening in the space they leave rather than showing an empty plate
-  setStatus("Asking the station…", 0);
+  setStatus(t("asking"), 0);
   renderHeading(); refresh(true);
 }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => setPeriod(b.dataset.p)));
@@ -1231,7 +1342,7 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
 let latestOf = "";
 async function renderLatest() {
   if (!SINGLE[view]) return;
-  if (!species.length) { latestOf = ""; $("#latestName").textContent = "Nothing heard yet."; $("#latestFig").replaceChildren(); return; }
+  if (!species.length) { latestOf = ""; $("#latestName").textContent = t("nothingYet"); $("#latestFig").replaceChildren(); return; }
   // the list arrives sorted by how often each bird called, so its ends are the most and least heard
   const sp = view === "top" ? species[0]
     : view === "rare" ? species[species.length - 1]
@@ -1255,12 +1366,12 @@ async function openDetail(sp) {
   $("#dName").textContent = sp.common; $("#dSci").textContent = sp.sci;
   const img = $("#dImg");
   img.style.display = plate ? "" : "none";
-  if (plate) { img.src = plate.large || plate.src; img.alt = "Plate of " + sp.common; img.classList.toggle("ink", !!plate.ready); }
-  $("#dCredit").innerHTML = plate ? esc(plate.credit || "") + (plate.page ? ' <a href="' + esc(plate.page) + '" target="_blank" rel="noopener">View the source</a>' : "") : "No plate has been found for this species.";
+  if (plate) { img.src = plate.large || plate.src; img.alt = t("plateOf", sp.common); img.classList.toggle("ink", !!plate.ready); }
+  $("#dCredit").innerHTML = plate ? esc(plate.credit || "") + (plate.page ? ' <a href="' + esc(plate.page) + '" target="_blank" rel="noopener">' + t("viewSource") + '</a>' : "") : t("noPlateFound");
   renderFacts(sp, null);
   $("#dBlurb").textContent = "";
   renderBars($("#hours"), sp.hourly, (n, h) => h + ":00, " + calls(n)); $("#dHoursWrap").hidden = !sp.hourly;
-  $("#dHoursLabel").textContent = period === "today" ? "Calls by hour, today" : "Calls by hour of the day, over this period";
+  $("#dHoursLabel").textContent = period === "today" ? t("hoursToday") : t("hoursPeriod");
   $("#dTrendWrap").hidden = true; $("#dRecWrap").hidden = true; stopAudio();
   loadExtras(sp);
   $("#alts").replaceChildren(); $("#altLabel").style.display = "none";
@@ -1271,7 +1382,7 @@ async function openDetail(sp) {
   $("#altLabel").style.display = "";
   $("#alts").replaceChildren(...alts.map(a => {
     const b = document.createElement("button"); b.title = a.file || ""; b.setAttribute("aria-pressed", String(!!plate && plate.src === a.src));
-    b.innerHTML = '<img loading="lazy" alt="' + esc(a.file || "Another plate") + '" src="' + esc(a.src) + '">';
+    b.innerHTML = '<img loading="lazy" alt="' + esc(a.file || t("anotherPlate")) + '" src="' + esc(a.src) + '">';
     b.addEventListener("click", async () => {
       store.set("choice." + sp.sci, { src: a.src, large: a.large, page: a.page, credit: a.credit, file: a.file, ready: !!a.ready });
       await ensureFigure(sp, true); layout(); renderIndex(); openDetail(sp);
@@ -1281,27 +1392,27 @@ async function openDetail(sp) {
 }
 
 /* ---------- further particulars for the card, asked of BirdNET-Go when it opens ---------- */
-const pct = c => Math.round(c * (c <= 1 ? 100 : 1)) + " in 100";
-const RARITY = { very_common: "Very common here at this season", common: "Common here at this season", uncommon: "Uncommon here at this season", rare: "Rare here at this season", very_rare: "Very rare here at this season" };
+const pct = c => Math.round(c * (c <= 1 ? 100 : 1)) + t("in100");
+const RARITY = t("rarity");
 
 function renderFacts(sp, info) {
-  const f = [["Heard", '<dd class="big">' + calls(sp.count) + "</dd>"]];
+  const f = [[t("heard"), '<dd class="big">' + calls(sp.count) + "</dd>"]];
   const add = (k, v) => { if (v) f.push([k, "<dd>" + esc(v) + "</dd>"]); };
-  add("First heard", when(sp.first)); add("Last heard", when(sp.last));
-  if (sp.maxConf) add("Surest identification", pct(sp.maxConf));
-  if (sp.avgConf) add("Usual confidence", pct(sp.avgConf));
-  if (sp.daysKnown) add("Known at this station", sp.daysKnown === 1 ? "since yesterday" : "for " + sp.daysKnown.toLocaleString() + " days");
+  add(t("firstHeard"), when(sp.first)); add(t("lastHeard"), when(sp.last));
+  if (sp.maxConf) add(t("surest"), pct(sp.maxConf));
+  if (sp.avgConf) add(t("usual"), pct(sp.avgConf));
+  if (sp.daysKnown) add(t("known"), t("knownDays", sp.daysKnown));
   if (info) {
-    const t = info.taxonomy || {}, fam = t.family_common || t.familyCommon || "", famSci = t.family || "";
-    add("Family", fam && famSci ? fam + " (" + famSci + ")" : fam || famSci);
-    add("Order", t.order || "");
-    add("Standing", RARITY[info.rarity && info.rarity.status] || "");
+    const tx = info.taxonomy || {}, fam = tx.family_common || tx.familyCommon || "", famSci = tx.family || "";
+    add(t("family"), fam && famSci ? fam + " (" + famSci + ")" : fam || famSci);
+    add(t("order"), tx.order || "");
+    add(t("standing"), RARITY[info.rarity && info.rarity.status] || "");
   }
   $("#dFacts").innerHTML = f.map(([k, v]) => "<dt>" + k + "</dt>" + v).join("");
   const notes = [];
-  if (sp.isNew) notes.push("New to this station.");
-  else if (sp.newYear) notes.push("The first of the year.");
-  else if (sp.newSeason) notes.push("The first of the " + (sp.season || "season") + ".");
+  if (sp.isNew) notes.push(t("newHere"));
+  else if (sp.newYear) notes.push(t("firstYear"));
+  else if (sp.newSeason) notes.push(t("firstSeason", sp.season));
   $("#dNotes").textContent = notes.join(" ");
 }
 
@@ -1313,21 +1424,36 @@ function renderBars(el, values, title) {
 
 /* A line or two about the bird, from the opening of its Wikipedia article (CC BY-SA). Remembered for 90 days.
    The first sentence is mostly alternative names, so the second and third are used when the article has them. */
-function blurbFrom(t) {
-  t = String(t || "").replace(/\s+/g, " ").trim();
-  const parts = (t.match(/.+?[a-z\)\]"’”]\.(?=\s+[A-Z]|$)/g) || [t]).map(x => x.trim());
+/* La Ceibona: Spanish articles open with what the bird is, so they keep their
+   first sentence, with any run of other local names cut out ("La paloma de alas
+   blancas, paloma aliblanca, ... es una especie" keeps the first name). Accented
+   letters count at the ends and starts of sentences. */
+function blurbFrom(text, lang) {
+  text = String(text || "").replace(/\s+/g, " ").trim();
+  const parts = (text.match(/.+?[a-záéíóúüñ\)\]"’”]\.(?=\s+[A-ZÁÉÍÓÚÑ¿¡]|$)/g) || [text]).map(x => x.trim());
+  if (lang === "es" && parts.length) {
+    const is = parts[0].search(/,? (es|son) (una?|el|la|los|las) /), comma = parts[0].indexOf(",");
+    if (is > 0 && comma > 0 && comma < is) parts[0] = parts[0].slice(0, comma) + parts[0].slice(is).replace(/^,/, "");
+    const two = parts[0] + (parts[1] ? " " + parts[1] : "");
+    return two.length <= 340 ? two : parts[0];
+  }
   if (parts.length < 2) return parts[0] || "";
   const two = parts[1] + (parts[2] ? " " + parts[2] : "");
   return two.length <= 340 ? two : parts[1];
 }
 async function loadBlurb(sp) {
-  let b = store.get("wiki2." + sp.sci);
+  const key = "wiki2." + (ES ? "es." : "") + sp.sci;
+  let b = store.get(key);
   if (!b || Date.now() - b.t > 90 * 864e5) {
     b = { t: Date.now(), text: "", url: "" };
     try {
-      const r = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(sp.sci.replace(/ /g, "_")) + "?redirect=true");
-      if (r.ok) { const j = await r.json(); if (j.type !== "disambiguation" && j.extract) { b.text = blurbFrom(j.extract); b.url = (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || ""; } }
-      if (r.ok || r.status === 404) store.set("wiki2." + sp.sci, b);
+      for (const wl of ES ? ["es", "en"] : ["en"]) {
+        const r = await fetch("https://" + wl + ".wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(sp.sci.replace(/ /g, "_")) + "?redirect=true");
+        if (r.ok) { const j = await r.json(); if (j.type !== "disambiguation" && j.extract) { b.text = blurbFrom(j.extract, wl); b.url = (j.content_urls && j.content_urls.desktop && j.content_urls.desktop.page) || ""; } }
+        else if (r.status !== 404) return;   // a hiccup, not a missing article: ask again next time
+        if (b.text) break;
+      }
+      store.set(key, b);
     } catch (e) { return; }
   }
   if (!b.text || $("#dSci").textContent !== sp.sci) return;   // the card still shows this bird
@@ -1335,9 +1461,9 @@ async function loadBlurb(sp) {
 }
 
 const player = $("#player");
-function stopAudio() { player.pause(); document.querySelectorAll("#recs button").forEach(b => b.textContent = "Play"); }
+function stopAudio() { player.pause(); document.querySelectorAll("#recs button").forEach(b => b.textContent = t("play")); }
 player.addEventListener("ended", stopAudio);
-player.addEventListener("pause", () => document.querySelectorAll("#recs button").forEach(b => b.textContent = "Play"));
+player.addEventListener("pause", () => document.querySelectorAll("#recs button").forEach(b => b.textContent = t("play")));
 player.addEventListener("timeupdate", () => { if (player.dataset.end && player.currentTime >= +player.dataset.end) player.pause(); });   // a BirdWeather clip stops at the end of the call
 
 async function getJSON(path) { const r = await fetch(server + path, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -1345,7 +1471,7 @@ async function getJSON(path) { const r = await fetch(server + path, { headers: {
 async function loadExtras(sp) {
   const still = () => detail.open && $("#dSci").textContent === sp.sci;
   const q = encodeURIComponent(sp.sci), today = ymd(new Date()), from = ymd(daysAgo(29));
-  const dayLabel = d => new Date(d + "T12:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const dayLabel = d => new Date(d + "T12:00").toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
 
   if (demo) {   // invented particulars for the sample plate
     let seed = sp.sci.length * 131 + sp.count; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -1371,7 +1497,7 @@ async function loadExtras(sp) {
       const h = new Array(24).fill(0);
       bins.forEach(b => { const l = bwLocal(b.key); if (l.day >= hp.from && l.day <= today && l.hour >= 0 && l.hour < 24) h[l.hour] += b.count; });   // UTC bins start the evening before, at the station
       renderBars($("#hours"), h, (n, i) => i + ":00, " + calls(n)); $("#dHoursWrap").hidden = false;
-      if (!short) $("#dHoursLabel").textContent = "Calls by hour of the day, the last seven days";
+      if (!short) $("#dHoursLabel").textContent = t("hoursWeek");
     }).catch(() => {});
 
     // Every day this bird has been heard at the station: gives the thirty-day trend, the first day heard
@@ -1452,12 +1578,12 @@ async function loadExtras(sp) {
       li.innerHTML = "<span>" + esc(dayLabel(r.date) + ", " + String(r.time || "").slice(0, 5)) + "</span><span>" + pct(r.confidence || 0) + '</span><span class="w">' + esc(wx) + "</span>";
       const audio = r.audio !== undefined ? r.audio : (r.id != null && !r.spectrogramOnly ? server + "/api/v2/audio/" + r.id : "");
       if (live && audio) {
-        const b = document.createElement("button"); b.textContent = "Play"; b.setAttribute("aria-label", "Play the recording from " + dayLabel(r.date) + " at " + String(r.time || "").slice(0, 5));
+        const b = document.createElement("button"); b.textContent = t("play"); b.setAttribute("aria-label", t("playFrom", dayLabel(r.date), String(r.time || "").slice(0, 5)));
         b.addEventListener("click", () => {
-          const playing = b.textContent === "Stop"; stopAudio(); if (playing) return;
+          const playing = b.textContent === t("stop"); stopAudio(); if (playing) return;
           player.dataset.end = r.clip ? r.clip[1] : "";
           if (r.clip) player.addEventListener("loadedmetadata", () => { player.currentTime = r.clip[0]; }, { once: true });
-          player.src = audio; player.play().then(() => b.textContent = "Stop").catch(() => { b.textContent = "Play"; });
+          player.src = audio; player.play().then(() => b.textContent = t("stop")).catch(() => { b.textContent = t("play"); });
         });
         li.prepend(b);
       }
@@ -1479,6 +1605,22 @@ document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+/* ---------- La Ceibona: page text in the chosen language, and the switch ---------- */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = t("siteTitle");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("[data-lang]").forEach(el => el.hidden = el.dataset.lang !== LANG);
+  document.querySelector("nav").setAttribute("aria-label", t("periodLabel"));
+  $("#spec").alt = t("specAlt");
+  const sw = $("#langSwitch");
+  sw.textContent = ES ? "English" : "Español"; sw.lang = ES ? "en" : "es";
+  sw.addEventListener("click", () => {
+    store.set("lang", ES ? "en" : "es");
+    const u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.href;
+  });
+}
+applyLang();
 applyOptions();
 renderHeading();
 Promise.all([loadFugleramme(), loadSource()]).then(() => refresh(true));
