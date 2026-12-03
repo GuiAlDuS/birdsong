@@ -1,77 +1,98 @@
 # La Ceibona — Birdsong
 
 The birds heard at La Ceibona's BirdNET-Pi, drawn as one plate, from the
-public BirdWeather station [32084](https://app.birdweather.com/stations/32084).
-Built on [Birdsong](https://github.com/dopeytree/birdsong) by Ed Stone (MIT),
-hosted as a static site on Cloudflare Pages, in the same account as the
-weather station (`../LaCeibona_weatherstation`).
+public BirdWeather station [32084](https://app.birdweather.com/stations/32084):
+<https://laceibona-aves.pages.dev>. In Spanish by default, with an English
+switch.
+
+This repository is a fork of [Birdsong](https://github.com/dopeytree/birdsong)
+by Ed Stone (MIT). The page is upstream's `html/index.html`, changed in place
+by our commits; everything else the site adds lives in this `laceibona/`
+folder. It is hosted as a static site on Cloudflare Pages, in the same account
+as the weather station (`../LaCeibona_weatherstation`).
 
 ## How it works
 
-- `site/` is the whole site: no server, no Worker, no KV. The browser reads
-  detections straight from BirdWeather's public GraphQL API, which allows
-  requests from any origin.
+- No server, no Worker, no KV. The browser reads detections straight from
+  BirdWeather's public GraphQL API, which allows requests from any origin.
 - `site/source.json` names the station and tells the page to call BirdWeather
   directly (`"proxy": false`), standing in for the file the Docker image writes.
 - `site/art/` holds the drawings: the La Ceibona illustrations, plus the HA
   kachō-e library's drawings for every other species the station has heard
   (the build asks BirdWeather which). The page reads them first, then
   Fugleramme's cut-outs from GitHub for anything else.
+- `deploy.sh` assembles the site in `dist/` (not committed): `html/index.html`
+  and `html/fonts/` from the root, plus everything in `site/`.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `site/index.html` | Birdsong v0.42, patched (see below) |
-| `site/art/` | built by `tools/build_art.py`; do not edit by hand |
+| `../html/index.html` | the page: Birdsong v0.42 with our changes (below) |
+| `site/source.json` | the station, and species to hide |
 | `site/_headers` | Cloudflare Pages caching rules |
-| `tools/build_art.py` | PNG illustrations → WebP, `manifest.json`, aliases, attribution |
-| `upstream/` | the untouched Birdsong `index.html`, its commit and licence, and `laceibona.patch` |
-| `deploy.sh` | builds the art and deploys to Pages |
+| `site/art/` | built by `tools/build_art.py`; do not edit by hand |
+| `tools/build_art.py` | PNG illustrations → WebP, `manifest.json` (English and Spanish credit), aliases, attribution |
+| `deploy.sh` | builds the art, assembles `dist/`, deploys to Pages |
+| `PROJECT_NOTES.md` | what was decided and why |
 
-## Changes to Birdsong (`upstream/laceibona.patch`)
+## Changes to Birdsong
+
+See `git log upstream/main..main`. In short:
 
 1. The art loader merges the local `art/` folder with Fugleramme instead of
    stopping at the first one found. Local art comes first, and a manifest
-   entry may carry its own `credit`.
-2. The Credits panel adds the La Ceibona illustration credit.
-3. The Support panel's bird is one of ours (the Docker image's local cardinal
-   isn't here).
-4. The heading reads "Birds at La Ceibona", with the place and a
-   "Monitoring birds…since" line, in place of "Birdsong".
-5. Species listed in `source.json` `"hide"` are left out (see below).
+   entry may carry its own `credit` (and `credit_es`).
+2. The heading reads "Aves de La Ceibona" / "Birds at La Ceibona", with the
+   place and a "since" line, in place of "Birdsong".
+3. Species listed in `source.json` `"hide"` are left out (see below).
+4. No Settings panel: an About panel holds the station and the credits.
+   Settings stored by visits before the change are cleared.
+5. Spanish by default, English on the switch beside About or with `?lang=en`
+   (`?lang=es` forces Spanish). Spanish species names come from BirdWeather
+   (BirdNET's list), descriptions from Spanish Wikipedia, falling back to
+   English. The strings are in `STRINGS` near the top of the page's script.
 
-To take a new Birdsong version: fetch its `html/index.html` into `upstream/`,
-apply `laceibona.patch` (`patch -o site/index.html upstream/index.html upstream/laceibona.patch`),
-and fix by hand anything that no longer applies.
+## Taking a new Birdsong version
+
+    git fetch upstream
+    git merge upstream/main
+
+Fix any conflicts in `html/index.html` (ours are marked "La Ceibona" in the
+comments; new upstream text needs adding to `STRINGS` in both languages), try
+it with `laceibona/deploy.sh local`, then deploy.
 
 ## Adding an illustration
 
-Put `<genus>-<species>.png` (and optionally `-2.png`), with a transparent background, in
-`/media/nvme2tb/analysis/otros/HomeAssistant/Aves/arte/illustrations/`, then
-run `./deploy.sh`. The build prints any heard species that still has no
-drawing. The file name must match the scientific name BirdWeather
-uses; when the names differ, add the pair to `ALIASES` in `tools/build_art.py`
-(the Mottled Owl is filed as *Strix virgata*, BirdWeather says *Ciccaba virgata*).
+Put `<genus>-<species>.png` (and optionally `-2.png`), with a transparent
+background, in `../HomeAssistant/Aves/arte/illustrations/` (next to this
+repository; set `AVES_DIR` to use another `Aves` folder), then run
+`laceibona/deploy.sh`. The build prints any heard species that still has no
+drawing. The file name must match the scientific name BirdWeather uses; when
+the names differ, add the pair to `ALIASES` in `tools/build_art.py` (the
+Mottled Owl is filed as *Strix virgata*, BirdWeather says *Ciccaba virgata*).
+Commit the rebuilt `site/art/`. The drawings are also published, CC0, at
+<https://github.com/GuiAlDuS/laceibona-aves-ilustraciones>.
 
 ## Hiding a misidentified species
 
 Add its scientific name, as BirdWeather spells it, to `"hide"` in
-`site/source.json` (e.g. `"hide": ["Sialia sialis"]`) and run `./deploy.sh main`.
-The page drops it from the plate, lists and totals, and the build leaves out
-its library drawing. BirdWeather's data is untouched; remove the name to bring
-the species back.
+`site/source.json` (e.g. `"hide": ["Sialia sialis"]`) and run
+`laceibona/deploy.sh main`. The page drops it from the plate, lists and totals,
+and the build leaves out its library drawing. BirdWeather's data is untouched;
+remove the name to bring the species back.
 
 ## Deploy
+
+From the repository root, `laceibona/deploy.sh` for a preview URL
+(`https://test.laceibona-aves.pages.dev`), `laceibona/deploy.sh main` for
+production (`https://laceibona-aves.pages.dev`), `laceibona/deploy.sh local`
+to assemble `laceibona/dist/` only, then
+`python3 -m http.server -d laceibona/dist 8080`.
 
 First time only, create the Pages project:
 
     ../LaCeibona_weatherstation/fetcher/node_modules/.bin/wrangler pages project create laceibona-aves --production-branch main
-
-Then `./deploy.sh` for a preview URL, `./deploy.sh main` for production
-(`https://laceibona-aves.pages.dev`).
-
-Try it locally with `python3 -m http.server -d site 8080`.
 
 ## Credits
 
@@ -80,5 +101,6 @@ AI (Google Gemini 2.5 Flash Image) using the HABirdDashboard pipeline (based on
 Teddy Warner's AvianVisitors). Style after public-domain Japanese kachō-e
 woodblock prints (Ohara Koson and others; Rijksmuseum, via Wikimedia Commons);
 reference photos from Wikipedia. Species notes, selection and retouching:
-Guillermo Durán. Other cut-outs: Fugleramme by Arne Giacomo, CC BY-SA 4.0.
-Descriptions from Wikipedia, CC BY-SA. Typeface IM Fell English, SIL OFL.
+Guillermo Durán. Other drawings: AvianVisitors library (MIT); Fugleramme by
+Arne Giacomo, CC BY-SA 4.0. Descriptions from Wikipedia, CC BY-SA. Spanish
+names from BirdNET, via BirdWeather. Typeface IM Fell English, SIL OFL.

@@ -359,3 +359,32 @@ The user chose to share our drawings in two places, CC0 for our own repo:
   SKETCH/IMG_VERSION r24. Upstream's tests passed 30/30. Pacific
   Screech-Owl's flight pose was flagged ambiguous (renders upright). Upstream
   art is MIT.
+
+## 18. Fork, no Settings, Spanish by default (2026-12-03)
+
+The user chose to make the site a fork of Birdsong, remove the Settings
+panel, and make Spanish the default.
+
+- **Fork:** https://github.com/GuiAlDuS/birdsong (remotes `origin` = fork,
+  `upstream` = dopeytree/birdsong). `birds_web/` itself is now the working
+  copy: upstream's tree at the root, our files moved into `laceibona/`.
+  `laceibona.patch` and `upstream/` are gone: the patch became commit
+  "Patch the page for La Ceibona" on `html/index.html` (the patched page was
+  byte-identical to the deployed one). Upstream had not moved since
+  `c82920c`. A copy of the folder from before is in
+  `../birds_web_backup_2026-12-03.tar.gz`.
+- **Settings removed:** station, show options, Home Assistant card builder
+  and Support are gone; an About panel (Lesson's Motmot, station, full
+  credits, links to the CC0 drawings and to the fork) takes the button's
+  place. Old stored settings (`birdplate.server`, `station`, `show.*`,
+  `limit`, `markAt`, `sizeBy`, `fit`, `parts`) are deleted on load. Plate
+  choices made in a bird's card (`choice.*`) and the period are kept.
+- **Spanish:** default `es`; `?lang=en|es` for one visit, the switch beside
+  About stores `birdplate.lang`. Strings in `STRINGS` (English is upstream's
+  wording). Spanish species names from BirdWeather's `translations(locale:"es")`
+  (BirdNET's list; all 68 heard species have one; "(grupo …)" is dropped).
+  Descriptions from es.wikipedia (first sentence or two, with a leading list
+  of other local names cut out), English when there is no Spanish article.
+  Dates and numbers in `es-CR`. Card credits from the manifest's `credit_es`.
+- Checked with headless Chromium (local build): both languages, the switch
+  and its memory, a bird's card, About, 390 px phone width; no script errors.
