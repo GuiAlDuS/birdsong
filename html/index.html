@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Birdsong</title>
+<title>Birds at La Ceibona</title>
 <style>
 /* IM Fell English, by Igino Marini, SIL Open Font Licence (fonts/OFL.txt). Served from this container. */
 @font-face{font-family:"IM Fell English";src:url(fonts/IMFeENrm28P.ttf) format("truetype");font-style:normal;font-display:swap}
@@ -36,6 +36,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- heading ---------- */
 header{display:grid;grid-template-columns:1fr auto 1fr;gap:.2rem 2rem;align-items:start;padding:1rem clamp(1rem,4vw,3rem) 0}
 h1{font-weight:400;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.05;margin:0;letter-spacing:-.005em}
+h1 .place{display:block;font-size:.6em;line-height:1.3;margin-top:.15rem;color:var(--sepia)}
+#tagline{margin:.35rem 0 0;font-size:.95rem}
 #sub{font-style:italic;color:var(--sepia);margin:.2rem 0 0;font-size:.95rem}
 #plateno{font-family:var(--caps);font-size:1.05rem;letter-spacing:.08em;color:var(--sepia);text-align:right;white-space:nowrap;padding-top:.3rem;grid-column:3;grid-row:1}
 #plateno button{display:block;margin-left:auto;font-family:var(--serif);font-style:italic;font-size:.9rem;letter-spacing:0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
@@ -123,7 +125,7 @@ body.no-mark #index li.newest .c{color:inherit}
 
 /* ---------- what each card shows: parts switched off in settings or by the URL ---------- */
 #sub span{display:block}
-body.no-title h1{display:none}
+body.no-title h1,body.no-title #tagline{display:none}
 body.no-date #subDate{display:none}
 body.no-totals #subTotals{display:none}
 body.no-periods nav{display:none}
@@ -248,7 +250,8 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
   nav{grid-column:1;grid-row:auto;justify-content:flex-start}
   #plateno{text-align:left;padding-top:0;grid-column:1;grid-row:auto}
   #plateno button{margin-left:0}
-  #plate{height:auto;min-height:0;aspect-ratio:3/4}
+  #plate,body.fit #plate{min-height:0;aspect-ratio:auto;margin-left:.4rem;margin-right:.4rem}
+  body.fit #caption{display:block}
   #card{grid-template-columns:1fr;gap:1rem}
   #card figure img{max-height:45vh}
 }
@@ -258,7 +261,8 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
 <body>
 <header>
   <div>
-    <h1>Birdsong</h1>
+    <h1>Birds at La Ceibona<span class="place">Mojón de Esparza, Puntarenas, Costa Rica</span></h1>
+    <p id="tagline">Monitoring birds on a Raspberry Pi and BirdNET since <span style="white-space:nowrap">14 November 2026</span>.</p>
     <p id="sub"><span id="subDate">Listening…</span><span id="subTotals"></span></p>
   </div>
   <div id="plateno"><span id="pl"></span><button id="openSettings">Settings</button></div>
@@ -390,12 +394,12 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
 
     <details id="creditsBox">
       <summary>Credits</summary>
-      <p class="credits">Birdsong v0.42. Created by <a href="https://ed-stone.co.uk" target="_blank" rel="noopener">Ed Stone</a>. Detections by <span id="srcName">BirdNET-Go</span>. Bird cut-outs from the <a href="https://github.com/arnegiacomo/fugleramme">Fugleramme</a> project by Arne Giacomo, after Gould, the von Wright brothers, Audubon and others, used under CC BY-SA 4.0. Descriptions from Wikipedia, CC BY-SA. Further plates from <i>Nederlandsche Vogelen</i> (Nozeman &amp; Sepp, Amsterdam, 1770–1829), digitised by the Koninklijke Bibliotheek, with others from public-domain works held on Wikimedia Commons.</p>
+      <p class="credits">Birdsong v0.42. Created by <a href="https://ed-stone.co.uk" target="_blank" rel="noopener">Ed Stone</a>. Detections by <span id="srcName">BirdNET-Go</span>. Bird cut-outs from the <a href="https://github.com/arnegiacomo/fugleramme">Fugleramme</a> project by Arne Giacomo, after Gould, the von Wright brothers, Audubon and others, used under CC BY-SA 4.0. Descriptions from Wikipedia, CC BY-SA. Further plates from <i>Nederlandsche Vogelen</i> (Nozeman &amp; Sepp, Amsterdam, 1770–1829), digitised by the Koninklijke Bibliotheek, with others from public-domain works held on Wikimedia Commons. Bird illustrations for La Ceibona generated with AI (Google Gemini 2.5 Flash Image) using the <a href="https://github.com/adamoberley/HABirdDashboard" target="_blank" rel="noopener">HABirdDashboard</a> pipeline (based on Teddy Warner&rsquo;s <a href="https://github.com/Twarner491/AvianVisitors" target="_blank" rel="noopener">AvianVisitors</a>). Style after public-domain Japanese kach&#333;-e woodblock prints (Ohara Koson and others; Rijksmuseum, via Wikimedia Commons); reference photos from Wikipedia. Species notes, selection and retouching: Guillermo Dur&aacute;n. Species not drawn for La Ceibona use the kach&#333;-e illustration library of Teddy Warner&rsquo;s <a href="https://github.com/Twarner491/AvianVisitors" target="_blank" rel="noopener">AvianVisitors</a> and its artwork contributors, as distributed with HABirdDashboard (MIT).</p>
     </details>
 
     <details id="supportBox">
       <summary>Support</summary>
-      <img id="supportBird" src="art/artwork/classic/birds/cardinalis-cardinalis.webp" alt="" loading="lazy">
+      <img id="supportBird" src="art/artwork/classic/birds/momotus-lessonii.webp" alt="" loading="lazy">
       <blockquote>Beautiful things, &ldquo;singing out brilliantly from the wreck of time&rdquo; &mdash; passed hand to hand to the next generation of lovers.
         <cite>after Donna Tartt, <i>The Goldfinch</i></cite></blockquote>
       <p class="credits">One hopes you are enjoying Birdsong. If something is amiss, or it does not yet do what you want of it, say so on <a href="https://github.com/dopeytree/birdsong/issues" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -476,21 +480,33 @@ const ART_REMOTE = "https://raw.githubusercontent.com/arnegiacomo/fugleramme/mai
 const ART_SOURCES = { gould: "John Gould", vonwright: "The von Wright brothers, Svenska Fåglar", audubon: "John James Audubon", fuertes: "Louis Agassiz Fuertes",
   dresser: "H. E. Dresser, A History of the Birds of Europe", keulemans: "J. G. Keulemans", wilson: "Alexander Wilson", levaillant: "François Levaillant", swainson: "William Swainson" };
 const FR = { files: {}, alias: {}, ok: false };
+/* La Ceibona: both sources are read and merged, the local "art" folder first,
+   so a species drawn for La Ceibona leads with that drawing and every other
+   species still finds its Fugleramme cut-out. A local manifest entry may carry
+   its own "credit" line. Upstream stopped at the first source that answered. */
+async function readArt(base) {
+  try {
+    // no-cache: always ask the server, so a copy kept by the browser never hides new drawings
+    const r = await fetch(base + "/artwork/classic/manifest.json", { cache: "no-cache" }); if (!r.ok) return null;
+    const m = await r.json();
+    let alias = {};
+    try { const a = await fetch(base + "/birdnet_aliases.json", { cache: "no-cache" }); if (a.ok) alias = await a.json(); } catch (e) {}
+    return { base, m, alias };
+  } catch (e) { return null; }
+}
 async function loadFugleramme() {
-  for (const base of ["art", ART_REMOTE]) {
-    try {
-      const r = await fetch(base + "/artwork/classic/manifest.json"); if (!r.ok) throw 0;
-      const m = await r.json();
-      for (const key of Object.keys(m).sort((a, b) => a.length - b.length || a.localeCompare(b))) {
-        const mm = key.match(/^birds\/(.+?)(?:-(\d+))?\.(webp|png)$/); if (!mm) continue;
-        const who = ART_SOURCES[m[key].source] || (m[key].source || "").replace(/^./, c => c.toUpperCase());
-        const src = base + "/artwork/classic/" + key;
-        (FR.files[mm[1]] = FR.files[mm[1]] || []).push({ file: key, src, large: src, page: m[key].url || "", ready: true,
-          credit: (who ? "After " + who + ". " : "") + "Cut-out from the Fugleramme project, CC BY-SA 4.0." });
-      }
-      try { FR.alias = await fetch(base + "/birdnet_aliases.json").then(x => x.json()); } catch (e) {}
-      FR.ok = true; return;
-    } catch (e) {}
+  for (const got of await Promise.all(["art", ART_REMOTE].map(readArt))) {
+    if (!got) continue;
+    const { base, m, alias } = got;
+    for (const key of Object.keys(m).sort((a, b) => a.length - b.length || a.localeCompare(b))) {
+      const mm = key.match(/^birds\/(.+?)(?:-(\d+))?\.(webp|png)$/); if (!mm) continue;
+      const who = ART_SOURCES[m[key].source] || (m[key].source || "").replace(/^./, c => c.toUpperCase());
+      const src = base + "/artwork/classic/" + key;
+      (FR.files[mm[1]] = FR.files[mm[1]] || []).push({ file: key, src, large: src, page: m[key].url || "", ready: true,
+        credit: m[key].credit || ((who ? "After " + who + ". " : "") + "Cut-out from the Fugleramme project, CC BY-SA 4.0.") });
+    }
+    for (const k in alias) if (!(k in FR.alias)) FR.alias[k] = alias[k];
+    FR.ok = true;
   }
 }
 const slug = n => n.trim().toLowerCase().replace(/ /g, "-");
@@ -622,12 +638,15 @@ function when(s) {
    as source.json). A BirdNET-Go address set in this browser beats the
    container's station; a station set in this browser beats everything.
    =================================================================== */
-const SOURCE = { bw: "", endpoint: "https://app.birdweather.com/graphql", name: "BirdNET-Go", set: true };
+const SOURCE = { bw: "", endpoint: "https://app.birdweather.com/graphql", name: "BirdNET-Go", set: true, hide: new Set() };
+/* La Ceibona: species judged misidentifications, listed by scientific name in source.json "hide", are never shown. */
+const notHidden = s => !SOURCE.hide.has(s.sci.toLowerCase());
 async function loadSource() {
   const digits = v => String(v || "").replace(/\D/g, "");
   let srv = {};
   try { const r = await fetch("source.json", { cache: "no-store" }); if (r.ok) srv = await r.json(); } catch (e) {}
   SOURCE.bw = digits(params.get("station")) || digits(store.get("station", "")) || (server ? "" : digits(srv.birdweatherStation));
+  SOURCE.hide = new Set((Array.isArray(srv.hide) ? srv.hide : []).map(n => String(n).toLowerCase()));
   if (srv.proxy) SOURCE.endpoint = "graphql";   // the container forwards to BirdWeather: one address, no cross-site requests
   // nothing here, nothing stored, nothing in the container: nobody has said yet
   SOURCE.set = !!(SOURCE.bw || params.get("server") || store.get("server", "") || srv.birdnet !== false);
@@ -669,7 +688,7 @@ async function fetchSpecies(ms) {
     isNew: !!o.is_new_species, newYear: !!o.is_new_this_year, newSeason: !!o.is_new_this_season,
     season: o.current_season || "", daysKnown: o.days_since_first_seen || 0,
     thumb: o.thumbnail_url ? (/^https?:/.test(o.thumbnail_url) ? o.thumbnail_url : server + o.thumbnail_url) : ""
-  })).filter(s => s.sci && s.count > 0).sort((a, b) => b.count - a.count);
+  })).filter(s => s.sci && s.count > 0 && notHidden(s)).sort((a, b) => b.count - a.count);
 }
 
 /* ===================================================================
@@ -720,7 +739,7 @@ async function fetchSpeciesBW(ms) {
     const s = o.species || {};
     return { sci: s.scientificName || "", common: s.commonName || s.scientificName || "Unnamed", count: Number(o.count || 0), bwId: o.speciesId,
       first: "", last: "", hourly: null, maxConf: 0, avgConf: 0, daysKnown: 0, thumb: s.thumbnailUrl || "" };
-  }).filter(s => s.sci && s.count > 0).sort((a, b) => b.count - a.count);
+  }).filter(s => s.sci && s.count > 0 && notHidden(s)).sort((a, b) => b.count - a.count);
 }
 
 /* Two plates to show when there is no station to draw from: five creatures,
@@ -1023,7 +1042,16 @@ let species = [], firstReveal = true;
 
 /* In one-screen mode, give the plate whatever height is left once everything else is measured. */
 let fit = store.get("fit", true);
-function fitPlate() {
+/* On a phone the index runs to one long column, so fitting it under the plate
+   left the birds a strip a few fingers high. There the plate is a tall page of
+   its own instead, given room for every bird it holds, and scrolled past. */
+const narrow = matchMedia("(max-width:720px)");
+function fitPlate(n) {
+  if (narrow.matches) {
+    const w = plateEl.clientWidth || innerWidth;
+    plateEl.style.height = Math.round(Math.max(w * 1.4, (n || 1) * 18000 / w)) + "px";   // by width alone: a phone resizes its height as the address bar comes and goes
+    return;
+  }
   if (!fit) { plateEl.style.height = ""; return; }
   plateEl.style.height = Math.max(140, innerHeight - measureOthers()) + "px";
 }
@@ -1041,18 +1069,23 @@ function layout() {
   sizeIndex();
   document.body.classList.remove("has-newest");   // set below, once a drawn creature turns out to be the latest
   if (!opt.plate) { plateEl.style.height = ""; return; }
-  fitPlate();
-  const CW = plateEl.clientWidth, CH = plateEl.clientHeight;
   const shown = plateList().filter(s => figures.has(s.sci));
+  fitPlate(shown.length);
+  const CW = plateEl.clientWidth;
+  let CH = plateEl.clientHeight;
   if (!shown.length || !CW || !CH) return;
   /* Sized by time it is the order that counts, not the gap: a morning's birds
      would otherwise come out all of a size, and one from yesterday a speck. */
   const byTime = opt.sizeBy === "time", alike = opt.sizeBy === "equal", place = new Map();
   if (byTime) shown.forEach((s, i) => place.set(s.sci, shown.length - i));
   const max = alike ? 1 : byTime ? shown.length : shown[0].count, ar = CW / CH;
+  /* on a phone the quietest birds, held at a fifth of the busiest, came out
+     the size of a thumbnail; there they keep at least three tenths (and the
+     plate is given more room per bird, in fitPlate) */
+  const floor = narrow.matches ? .3 : .2;
   const items = shown.map(s => {
     const weight = alike ? 1 : byTime ? place.get(s.sci) : s.count;
-    const f = figures.get(s.sci), scale = Math.max(.2, Math.pow(weight / max, .45)), area = f.blank ? .03 : scale * scale;
+    const f = figures.get(s.sci), scale = Math.max(floor, Math.pow(weight / max, .45)), area = f.blank ? .03 : scale * scale;
     return { s, f, w: Math.sqrt(area * f.aspect), h: Math.sqrt(area / f.aspect) };
   }).sort((a, b) => b.w * b.h - a.w * a.h);
   const placed = [], gap = .035, step = .03;   // gap: clear space kept between neighbouring birds
@@ -1071,6 +1104,8 @@ function layout() {
   }
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const p of placed) { x0 = Math.min(x0, p.cx - p.w / 2); x1 = Math.max(x1, p.cx + p.w / 2); y0 = Math.min(y0, p.cy - p.h / 2); y1 = Math.max(y1, p.cy + p.h / 2); }
+  // on a phone the birds take the full width and the plate ends where they do
+  if (narrow.matches) { CH = Math.ceil((y1 - y0) * CW / (x1 - x0)); plateEl.style.height = CH + "px"; }
   const k = Math.min(CW / (x1 - x0), CH / (y1 - y0)), ox = (CW - (x1 - x0) * k) / 2, oy = (CH - (y1 - y0) * k) / 2;
   const onPlate = new Set(), newest = newestSci();
   // only a plate that actually draws the latest creature may stand the rest back
@@ -1089,6 +1124,7 @@ function layout() {
 }
 
 function showTip(sp, x, y) {
+  if (narrow.matches) return;   // on a phone a tap opens the card at once; the label only lingered over the bird afterwards
   tip.innerHTML = "<b>" + esc(sp.common) + "</b><i>" + esc(sp.sci) + "</i><span>" + calls(sp.count) + "</span>";
   tip.classList.add("on");
   const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -1545,6 +1581,8 @@ async function loadExtras(sp) {
   }
 }
 detail.addEventListener("close", stopAudio);
+// on a phone, closing the card returns focus to the bird, which left it ringed; let it go
+detail.addEventListener("close", () => { const a = document.activeElement; if (narrow.matches && a && a.classList.contains("bird")) a.blur(); });
 
 /* ---------- settings ---------- */
 const settings = $("#settings");
