@@ -1,0 +1,10 @@
+/source.json
+  Cache-Control: no-store
+/art/birdnet_aliases.json
+  Cache-Control: no-cache
+/art/artwork/classic/manifest.json
+  Cache-Control: no-cache
+/art/artwork/classic/birds/*
+  Cache-Control: public, max-age=86400
+/fonts/*
+  Cache-Control: public, max-age=2592000

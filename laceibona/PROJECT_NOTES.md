@@ -1,0 +1,361 @@
+# La Ceibona birds website: project notes
+
+A log of what was looked at, decided and done for the La Ceibona bird site.
+How to run and update the site is in `README.md`; this file records why it is
+the way it is.
+
+**Live site:** https://laceibona-aves.pages.dev
+**Preview branch:** https://test.laceibona-aves.pages.dev
+**Station:** BirdWeather 32084, "BirdNET-Pi - LaCeibona" (type `birdnetpi`, timezone America/Costa_Rica), https://app.birdweather.com/stations/32084
+**Built on:** Birdsong v0.42 by Ed Stone (MIT), https://github.com/dopeytree/birdsong, upstream commit `c82920c07e1cfd86e987a255ebc639b18d063501`
+
+---
+
+## 1. Feasibility check (2026-11-25)
+
+The question was whether Birdsong, fed from the BirdWeather station, could run
+on a free website.
+
+What Birdsong is:
+- A single HTML page (`html/index.html`, about 108 KB, no build step) plus the
+  IM Fell English fonts.
+- It is shipped as a Docker image: nginx serves the page and, when
+  `BIRDWEATHER_STATION` is set, forwards `/graphql` to
+  `https://app.birdweather.com/graphql` and writes a `source.json` telling the
+  page which station to read.
+- The page already has a mode for calling BirdWeather directly: with
+  `"proxy": false` in `source.json` it uses `https://app.birdweather.com/graphql`
+  itself.
+
+What was checked:
+- **CORS:** BirdWeather's GraphQL endpoint answers a browser preflight with
+  `Access-Control-Allow-Origin: *`, so a page on any domain can call it. No
+  proxy, Worker or server is needed.
+- **Station:** 32084 is public and answers without a token. At the time it had
+  51 species since 2026-11-14 (first detection 2026-11-14 21:37 local).
+- **What BirdWeather does not provide** (the card leaves these off; this is
+  Birdsong's documented behaviour, not something we changed): spectrograms,
+  weather at the time, family and order, local seasonal abundance, surest
+  identification, "new to the station" notes. "Calls by hour" only covers the
+  last seven days; "first heard" is a date, not a time.
+- **Not usable directly:** the Raspberry Pi runs BirdNET-Pi, and Birdsong only
+  understands BirdNET-Go or BirdWeather. Reading through BirdWeather (which
+  the Pi already uploads to) is the route.
+
+Conclusion: feasible on any free static host (GitHub Pages, Netlify,
+Cloudflare Pages). The real gap was the illustrations.
+
+## 2. Illustration coverage
+
+Birdsong's cut-outs come from Fugleramme (https://github.com/arnegiacomo/fugleramme,
+"classic" style, CC BY-SA 4.0): about 1,560 images of about 890 species,
+mostly European and North American. Of the station's 51 species, **36 had no
+Fugleramme cut-out**, including the busiest (Common Pauraque, Scrub Euphonia,
+White-tipped Dove, Tropical Kingbird, Inca Dove, Collared Forest-Falcon,
+Clay-colored Thrush) and all the owls, parrots, motmots and trogons.
+
+The user's own illustrations, made in the Home Assistant project, were at
+`/media/nvme2tb/analysis/otros/HomeAssistant/Aves/arte/illustrations/`:
+- 76 transparent PNGs (RGBA), 38 species, two poses each
+  (`<genus>-<species>.png` and `<genus>-<species>-2.png`), already named the
+  way Birdsong files them.
+- They cover **35 of the 36 missing species** directly.
+- The 36th, Mottled Owl, is filed as *Strix virgata*, while BirdWeather reports
+  *Ciccaba virgata*. Fixed with an alias (see §4).
+- Great Kiskadee has both a Fugleramme cut-out and our own; ours is shown first.
+- Spectacled Owl (*Pulsatrix perspicillata*) is drawn but not yet heard at the
+  station; it will appear when it is.
+
+Result: every species heard so far is drawn: our art for 37, Fugleramme for
+the other 14. No Wikimedia Commons fallbacks or photographs are needed.
+
+### Credit for the illustrations
+
+As given by the user:
+
+> Bird illustrations for La Ceibona generated with AI (Google Gemini 2.5 Flash
+> Image) using the HABirdDashboard pipeline (based on Teddy Warner's
+> AvianVisitors). Style after public-domain Japanese kachō-e woodblock prints
+> (Ohara Koson and others; Rijksmuseum, via Wikimedia Commons); reference
+> photos from Wikipedia. Species notes, selection and retouching: Guillermo
+> Durán.
+
+This full text is in the page's Settings → Credits panel and in
+`site/art/ATTRIBUTION.md`. Each bird's card shows a shorter line:
+"Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash
+Image), in the style of Japanese kachō-e woodblock prints. Selection and
+retouching: Guillermo Durán."
+
+Fugleramme cut-outs keep their own CC BY-SA 4.0 credit on their cards.
+
+## 3. Hosting decision: same Cloudflare account as the weather station
+
+The weather station (`/media/nvme2tb/analysis/otros/LaCeibona_weatherstation/`,
+https://laceibona-weather.pages.dev) uses a Worker (cron every 5 minutes, plus
+API reads), KV, and Pages.
+
+The bird site uses **only Pages**, as a separate project, with no Worker and
+no KV. Visitors' browsers read BirdWeather directly. So:
+- Serving static files on Pages has no request or bandwidth cap on the free
+  plan, and does not count against the Worker/KV limits the weather station
+  depends on (100k Worker requests a day, KV reads and writes).
+- Pages limits that apply: 20,000 files and 25 MiB per file per site. This
+  site is 86 files and 5.4 MB.
+- Shared between projects: the monthly build allowance. We deploy with
+  `wrangler pages deploy` (a direct upload, not a Git build), and only
+  redeploy when art changes.
+
+Decision: same account, new project `laceibona-aves`.
+
+## 4. What was built
+
+```
+birds_web/
+├── README.md             how to run, update and deploy
+├── PROJECT_NOTES.md      this file
+├── deploy.sh             builds the art, then wrangler pages deploy
+├── site/                 everything that is uploaded
+│   ├── index.html        Birdsong v0.42, patched
+│   ├── source.json       {"birdweatherStation":"32084","proxy":false,"birdnet":false}
+│   ├── _headers          Cloudflare caching: source.json no-store, art 7 days, fonts 30 days
+│   ├── fonts/            IM Fell English (SIL OFL)
+│   └── art/              built by tools/build_art.py; do not edit by hand
+│       ├── artwork/classic/manifest.json
+│       ├── artwork/classic/birds/*.webp   76 images
+│       ├── birdnet_aliases.json           {"Ciccaba virgata": "Strix virgata"}
+│       └── ATTRIBUTION.md
+├── tools/build_art.py    PNG → WebP (max side 1200 px, quality 88), manifest, aliases, attribution
+└── upstream/             untouched Birdsong index.html, LICENSE, COMMIT, and laceibona.patch
+```
+
+### Changes to Birdsong's page (`upstream/laceibona.patch`)
+
+1. **Art loader merges sources.** Upstream reads the first `art/` source that
+   answers (the local folder, else Fugleramme on GitHub) and stops. A partial
+   local folder would therefore hide all of Fugleramme. The patched
+   `loadFugleramme()` reads both in parallel and merges them, local first, so
+   our drawing leads for any species we have and every other species still
+   gets its Fugleramme cut-out. Aliases are merged too (local wins). A manifest
+   entry may carry its own `credit` line, used on the card. This avoided
+   copying Fugleramme's 286 MB classic set.
+2. **Credits panel** gained the La Ceibona illustration credit.
+3. **Support panel bird** now uses our Lesson's Motmot. Upstream pointed at a
+   local Fugleramme cardinal that only exists inside the Docker image.
+
+### Image conversion
+
+76 PNGs, 27.6 MB → WebP 4.7 MB. The originals stay in the Home Assistant
+folder; `build_art.py` rebuilds `site/art/` from them on every deploy.
+
+## 5. Verification
+
+Done with headless Chromium (Playwright), locally and then on Cloudflare:
+- **Local, all-time view:** 51 species from 6,488 calls; 38 images from our
+  art (37 species plus the Support bird), 14 from Fugleramme; no console
+  errors, no failed requests.
+- **Mottled Owl card:** shows `strix-virgata.webp` through the alias, with the
+  short credit line, and recordings play.
+- **Phone width (390 px):** no horizontal scroll.
+- **Preview deployment:** same result. The `test.` alias returned an SSL error
+  for the first few minutes while Cloudflare issued its certificate; the
+  deployment-hash URL worked straight away.
+- **Production, default seven-day view:** 37 species from 4,692 calls, 29
+  drawn with our art and 8 with Fugleramme; no errors. `source.json` is served
+  with `Cache-Control: no-store`.
+
+## 6. Deployment (2026-11-25)
+
+- Wrangler 4.86.0, taken from the weather project
+  (`../LaCeibona_weatherstation/fetcher/node_modules/.bin/wrangler`), using the
+  existing Cloudflare login.
+- `wrangler pages project create laceibona-aves --production-branch main`
+- `./deploy.sh test` → https://test.laceibona-aves.pages.dev (deployment `40f8991d`)
+- `./deploy.sh main` → https://laceibona-aves.pages.dev (deployment `8d868d7f`)
+
+## 7. Open items and ideas
+
+- **Spanish version:** wanted later; English is fine for now. To do: translate
+  the page's interface text; take descriptions from Spanish Wikipedia; Spanish
+  species names are available in BirdNET's label list
+  (`model/l18n/labels_es.json`, per the HA notes). Choose between a separate
+  `/es/` page and a language switch.
+- **Heading:** done 2026-12-02 (see §11).
+- **New species:** when the station hears a species with no art (ours or
+  Fugleramme's), the page falls back to a Wikimedia Commons plate, then
+  BirdWeather's photo. Generate an illustration in the HA pipeline, drop the
+  PNG in the illustrations folder, and run `./deploy.sh main`. Check names
+  against BirdWeather's scientific names and add aliases when they differ.
+- **Upstream updates:** Birdsong is actively developed. To take a new version,
+  fetch its `html/index.html` into `upstream/`, reapply `laceibona.patch`, test
+  locally, then deploy.
+- **Wrangler** is several versions behind (4.86.0; 4.168.0 available). It works
+  as is; update it in the weather project if a deploy ever fails.
+
+## 8. Art update (2026-11-30): every species drawn, no photos
+
+**First pass:** added 5 new La Ceibona species (10 drawings) from
+`arte/illustrations/`: Lineated Woodpecker, Hoffmann's Woodpecker, Nutting's
+Flycatcher, Stripe-headed Sparrow, Blue-gray Tanager (deployment `e1a8f32c`).
+
+**The user then saw photos, not drawings.** Causes found:
+- The station had heard 64 species; only 43 had our drawings. 18 fell back to
+  Fugleramme's engravings (Audubon, Gould...), 1 to an Audubon plate on
+  Commons, and 2 (Northern Emerald-Toucanet, Yellow-throated Euphonia) to
+  BirdWeather photos.
+- `_headers` cached `/art/*`, manifest included, for 7 days, so returning
+  visitors did not see newly added drawings.
+
+**Fixes:**
+- `build_art.py` also reads the HA kachō-e library
+  (`HomeAssistant/Aves/habird-upstream/avian/assets/illustrations/`,
+  AvianVisitors by Teddy Warner and contributors, MIT), but **only for species
+  the station has heard** (asked of BirdWeather at build time, by the user's
+  choice: not the whole 1,300-species library). Our own drawings always win.
+  Library drawings carry an AvianVisitors credit line on the card; the Credits
+  panel and `ATTRIBUTION.md` mention it too.
+- Aliases: the HA card's `TAXON_ALIASES` (in `apt.js`) are read and added to
+  `birdnet_aliases.json` where only one name of a pair is drawn.
+- The build is incremental (cache in `.art_cache.json`, outside `site/`) and
+  parallel; it prints any heard species still without a drawing.
+- `_headers`: `manifest.json` and `birdnet_aliases.json` `no-cache`; images
+  1 day.
+- The two undrawn species were generated with the HA pipeline at the user's
+  request (5 Gemini images, about US$0.20; see `HA_AVES.md`, changelog
+  2026-11-30) and put in `arte/illustrations/`. Not yet on the HA card.
+
+Result: 64 heard species, all drawn (45 species of our own art, 20 from the
+library; Spectacled Owl drawn but not heard); 130 WebPs, 7.8 MB. Playwright on
+production, all-time and seven-day views: every bird image from the site's
+own `art/`, none from Fugleramme, Commons or BirdWeather; no console errors.
+Deployed `test` (`711e6abe`), then `main` (`8b243c61`).
+
+**When a new species is heard:** `./deploy.sh main` picks it up from the
+library if it is there; otherwise the build lists it as "not drawn" and it
+needs generating in the HA pipeline.
+
+**Follow-up, same day:** the user still saw photos. Their browser held the
+old `manifest.json` under the former 7-day header, which the new `_headers`
+cannot reach. Reproduced with a local server (old manifest with the 7-day
+header, then a normal reload: 24 photos and engravings remained). The page now fetches
+`manifest.json` and `birdnet_aliases.json` with `{ cache: "no-cache" }`
+(patch updated); the same test then shows only drawings. `index.html` is
+served `max-age=0, must-revalidate`, so the fix reaches every visitor on
+their next load. Deployed `main` (`8456d7cb`).
+
+## 9. Art update (2026-12-02)
+
+Added 2 new La Ceibona species (4 drawings) from `arte/illustrations/`:
+Orange-fronted Parakeet (*Eupsittula canicularis*) and Streak-headed
+Woodcreeper (*Lepidocolaptes souleyetii*). The build reported 67 heard species,
+none undrawn (47 with our own art); 134 WebPs, 8.1 MB. Checked that the new
+images and manifest entries are served on the preview. Deployed `test`
+(`94aa570f`), then `main` (`c7054841`).
+
+## 10. Hiding misidentifications (2026-12-02)
+
+The user judged Eastern Bluebird (*Sialia sialis*), a North American bird,
+a BirdNET misidentification and asked to hide it on the site only (not to
+delete the detections on BirdWeather). Done by species:
+- `site/source.json` gained `"hide": ["Sialia sialis"]`.
+- The page (patch updated) reads that list and filters it out of the species
+  BirdWeather returns, so it is gone from the plate, the lists, the latest-bird
+  view and the species and call totals.
+- `build_art.py` drops hidden species from the heard list, so their library
+  drawings are not built (own art would still be built).
+
+Result: all-time 66 species from 9,377 calls (was 67 / 9,378). Checked in
+headless Chromium locally, on the preview (`492b97c6`) and on production
+(`39c18960`), all-time and seven-day views: no bluebird, no console errors.
+
+## 11. Heading (2026-12-02)
+
+Birdsong has no setting for the title; it is written in `index.html`. At the
+user's request the heading "Birdsong" became "Birds at La Ceibona", with
+"Mojón de Esparza, Puntarenas, Costa Rica" beneath it, and a line
+"Monitoring birds on a Raspberry Pi and BirdNET since 14 November 2026." The
+date is the station's first BirdWeather detection, used for the user's
+"since ...."; change it in `index.html` if the Pi ran earlier. The browser tab
+reads "Birds at La Ceibona". Settings → "title" hides the new line with the
+heading. Ed Stone's Birdsong credit stays in the Credits panel. Patch updated.
+Screenshots at 1400 px and 390 px (no horizontal scroll), then deployed `test`
+(`4a181ca0`) and `main` (`49a5c62b`).
+
+## Phone layout (2026-12-02)
+
+On screens 720 px wide or less, one-screen mode squeezed the plate to fit the
+species index under it. With about 50 species the index is one long column, so
+the plate shrank to its 140 px floor and the birds were laid out in a thin
+horizontal strip (10–116 px wide). Now, on narrow screens only, the plate's
+height is set from the number of birds (about 11,000 px² each, at least 1.4×
+the width). Once the birds are placed, the plate is trimmed so they fill the
+full width, and the page scrolls past it to the index. At 390 px wide with 45
+species, the plate is about 1,180 px tall and the birds are 29–339 px wide.
+Desktop is unchanged. See `fitPlate()` and `layout()` in `site/index.html`.
+
+## 12. Art update (2026-12-02): Short-tailed Hawk
+
+Added the user's two new drawings of Short-tailed Hawk (*Buteo brachyurus*,
+perched and in flight, light morph) from `arte/illustrations/`. The build
+reported 67 heard species, none undrawn (48 with our own art); 134 WebPs,
+8.1 MB. Checked that the manifest lists both images and they are served on
+production. Deployed `test` (`0c7ba3e7`), then `main` (`75878166`).
+
+## 13. Larger small birds on phones (2026-12-02)
+
+On a 390 px phone most birds sat at the size floor (a fifth of the busiest,
+by side) and came out 28–55 px wide, against 330+ px for the busiest. On
+narrow screens only, the floor is now 0.3 and the plate gets 18,000 px² per
+bird instead of 11,000. Raising the floor alone gained little, because the
+layout is then shrunk to fit the width, so both changes are needed.
+Measured at 390 px, seven-day view, 46 species: smallest 29 → 41 px, median
+47 → 65 px, largest 331 → 317 px, plate 1,165 → 1,749 px tall; no horizontal
+scroll. Desktop (1400 px) gives the same sizes as before.
+Deployed `test` (`33aebcbf`), then `main` (`0e69dc42`). `upstream/laceibona.patch` regenerated. It had not yet included the phone
+layout change above.
+
+## 14. No name label on phones (2026-12-02)
+
+On a phone, tapping a bird opens its card. Closing the card put focus back on
+the bird, which brought up the hover label (name, Latin name, calls) and a red
+outline that stayed until the next tap elsewhere. At 720 px wide or less,
+`showTip()` now does nothing, and closing the card takes focus off the bird.
+The card itself is unchanged. On desktop the label still shows on hover.
+Deployed `test` (`e3e55d2b`), then `main` (`7db5004a`).
+
+## 15. Art update (2026-12-02): White-fronted Amazon
+
+The user replaced both drawings of White-fronted Amazon (*Amazona albifrons*,
+perched and in flight) in `arte/illustrations/`. The build re-encoded the two
+files (67 heard species, none undrawn). Deployed `test` (`8423179f`), then `main` (`7db5004a`); the
+served WebPs match the local build. The file names did not change and the
+images are cached for a day, so a returning visitor may see the old drawings
+for up to 24 hours.
+
+## 16. Art update (2026-12-02): Orange-chinned Parakeet
+
+The user replaced both drawings of Orange-chinned Parakeet (*Brotogeris
+jugularis*) in `arte/illustrations/`. The build re-encoded the two files
+(67 heard species, none undrawn, 48 with our own art). Deployed `test`
+(`d6e1e625`), then `main` (`508a0d5e`); the served WebPs match the local
+build. Returning visitors may see the old drawings for up to 24 hours (cache).
+
+## 17. Illustrations shared (2026-12-03)
+
+The user chose to share our drawings in two places, CC0 for our own repo:
+
+- **https://github.com/GuiAlDuS/laceibona-aves-ilustraciones** (public, CC0
+  1.0): the 96 PNGs (48 species), 200 px WebP previews, `especies.csv`
+  (scientific, English and Spanish names from BirdNET's label lists; Mottled
+  Owl's Spanish name "Cárabo Café" set by hand) and a bilingual README with a
+  gallery. Local copy at `../laceibona-aves-ilustraciones`; after new drawings,
+  run `python3 tools/actualizar.py` there, then commit and push.
+  `arte/illustrations/` in the HA repo stays the working folder.
+- **Pull request to HABirdDashboard:**
+  https://github.com/adamoberley/HABirdDashboard/pull/114, from the fork
+  GuiAlDuS/HABirdDashboard, branch `add-costa-rica-species` (local clone
+  `../HABirdDashboard-contrib`). It has the 96 PNGs, species notes for 30,
+  rebuilt masks, flight headings (`build_dirs.py` and `--verify` with Gemini,
+  about 100 vision calls, approved by the user), the rebuilt card, and
+  SKETCH/IMG_VERSION r24. Upstream's tests passed 30/30. Pacific
+  Screech-Owl's flight pose was flagged ambiguous (renders upright). Upstream
+  art is MIT.

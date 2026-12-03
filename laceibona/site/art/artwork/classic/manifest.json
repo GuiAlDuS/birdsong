@@ -1,0 +1,672 @@
+{
+ "birds/amazona-albifrons.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/amazona-albifrons-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/amazona-auropalliata.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/amazona-auropalliata-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/ara-macao.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/ara-macao-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/archilochus-colubris.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/archilochus-colubris-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/aulacorhynchus-prasinus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/aulacorhynchus-prasinus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/baryphthengus-martii.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/baryphthengus-martii-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/brotogeris-jugularis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/brotogeris-jugularis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/buteo-brachyurus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/buteo-brachyurus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/calidris-minutilla.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/calidris-minutilla-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/camptostoma-imberbe.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/camptostoma-imberbe-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/campylorhynchus-rufinucha.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/campylorhynchus-rufinucha-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/cantorchilus-modestus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/cantorchilus-modestus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/chiroxiphia-linearis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/chiroxiphia-linearis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/claravis-pretiosa.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/claravis-pretiosa-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/coccyzus-americanus.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/coccyzus-americanus-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/colinus-cristatus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/colinus-cristatus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/columba-livia.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/columba-livia-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/columbina-inca.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/columbina-inca-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/columbina-passerina.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/columbina-passerina-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/contopus-cinereus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/contopus-cinereus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/contopus-virens.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/contopus-virens-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/dromococcyx-phasianellus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/dromococcyx-phasianellus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/dryocopus-lineatus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/dryocopus-lineatus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/empidonax-flaviventris.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/empidonax-flaviventris-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/euphonia-affinis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/euphonia-affinis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/euphonia-hirundinacea.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/euphonia-hirundinacea-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/eupsittula-canicularis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/eupsittula-canicularis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/falco-peregrinus.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/falco-peregrinus-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/glaucidium-brasilianum.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/glaucidium-brasilianum-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/herpetotheres-cachinnans.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/herpetotheres-cachinnans-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/lepidocolaptes-souleyetii.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/lepidocolaptes-souleyetii-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/leptotila-verreauxi.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/leptotila-verreauxi-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/lophostrix-cristata.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/lophostrix-cristata-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/megaceryle-alcyon.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/megaceryle-alcyon-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/megarynchus-pitangua.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/megarynchus-pitangua-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/megascops-cooperi.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/megascops-cooperi-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/melanerpes-hoffmannii.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/melanerpes-hoffmannii-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/melanerpes-rubricapillus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/melanerpes-rubricapillus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/micrastur-semitorquatus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/micrastur-semitorquatus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/momotus-lessonii.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/momotus-lessonii-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiarchus-crinitus.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/myiarchus-crinitus-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/myiarchus-nuttingi.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiarchus-nuttingi-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiarchus-tuberculifer.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiarchus-tuberculifer-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiodynastes-maculatus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiodynastes-maculatus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiozetetes-similis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/myiozetetes-similis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/nyctibius-grandis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/nyctibius-grandis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/nycticorax-nycticorax.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/nycticorax-nycticorax-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/nyctidromus-albicollis.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/nyctidromus-albicollis-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/pandion-haliaetus.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/pandion-haliaetus-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/peucaea-ruficauda.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/peucaea-ruficauda-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/piranga-rubra.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/piranga-rubra-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/pitangus-sulphuratus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/pitangus-sulphuratus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/porzana-carolina.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/porzana-carolina-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/pulsatrix-perspicillata.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/pulsatrix-perspicillata-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/saltator-striatipectus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/saltator-striatipectus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/sayornis-nigricans.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/sayornis-nigricans-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/spinus-psaltria.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/spinus-psaltria-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/strix-virgata.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/strix-virgata-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/sturnella-magna.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/sturnella-magna-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/thraupis-episcopus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/thraupis-episcopus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/trogon-caligatus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/trogon-caligatus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/trogon-melanocephalus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/trogon-melanocephalus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/turdus-grayi.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/turdus-grayi-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/tyrannus-melancholicus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/tyrannus-melancholicus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán."
+ },
+ "birds/tyrannus-verticalis.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/tyrannus-verticalis-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/tyto-alba.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/tyto-alba-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/zenaida-asiatica.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ },
+ "birds/zenaida-asiatica-2.webp": {
+  "source": "library",
+  "url": "",
+  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT)."
+ }
+}

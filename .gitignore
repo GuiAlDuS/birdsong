@@ -2,3 +2,9 @@
 # here when the page is served locally for testing. They do not belong in the
 # repository.
 html/art/
+
+# La Ceibona: the assembled site, the art build cache and wrangler's state.
+laceibona/dist/
+laceibona/.art_cache.json
+.wrangler/
+__pycache__/
