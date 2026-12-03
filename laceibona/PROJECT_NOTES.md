@@ -388,3 +388,7 @@ panel, and make Spanish the default.
   Dates and numbers in `es-CR`. Card credits from the manifest's `credit_es`.
 - Checked with headless Chromium (local build): both languages, the switch
   and its memory, a bird's card, About, 390 px phone width; no script errors.
+- Deployed `test` (`59a69d3d`), then `main` (`d7b0149d`) at the user's
+  request. Production checked headless in both languages: 44 drawn birds in
+  the seven-day view, no errors. The user is redrawing some species and will
+  say when to update.
