@@ -400,3 +400,13 @@ una Raspberry Pi y BirdNET desde el 14 de noviembre de 2026." / "Monitoring
 bird songs with a Raspberry Pi and BirdNET since 14 November 2026." Shipped
 with the Little Tinamou drawings. Deployed `test` (`6ccef9f2`), then `main`
 (`04856a97`); production checked with curl.
+
+## Art update (2026-12-04): Western Wood-Pewee, our own drawing
+
+The library drawing of Western Wood-Pewee (*Contopus sordidulus*, heard
+12-04) was wrong for the species (mask, white wing band), so it was redrawn in
+the HA pipeline (`HA_AVES.md`, changelog 2026-12-04, card lc31). The build
+reported 70 heard species, none undrawn (51 with our own art); the manifest
+now gives `source: laceibona` for both pewee images. Deployed `test`
+(`d39965c2`), then `main` (`d7eb9a70`); production checked with curl (both
+WebPs byte-identical to the build, manifest updated).
