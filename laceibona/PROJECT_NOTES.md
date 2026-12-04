@@ -410,3 +410,18 @@ reported 70 heard species, none undrawn (51 with our own art); the manifest
 now gives `source: laceibona` for both pewee images. Deployed `test`
 (`d39965c2`), then `main` (`d7eb9a70`); production checked with curl (both
 WebPs byte-identical to the build, manifest updated).
+
+## Costa Rican Spanish names (2026-12-04)
+
+The user asked for Costa Rican species names instead of BirdNET's generic
+Spanish ones (e.g. Turdus grayi was "Zorzal pardo", now "Mirlo Pardo").
+Source: eBird's taxonomy in its `es_CR` locale (public API, no key), which
+follows the names used in Costa Rica. `tools/build_names.py` writes
+`site/nombres_cr.json` (1766 species, 80 KB, 25 KB gzipped; only species
+with a Costa Rican name), with an `OVERRIDES` dict for names chosen by hand
+(empty for now). The page loads it in Spanish only; `esName()` looks up the
+scientific name, then its BirdNET alias, then falls back to BirdWeather's name.
+All 48 drawn species have an es_CR name. Not the colloquial names (yigüirro,
+pecho amarillo...); those could go in `OVERRIDES`. Credits updated in both
+languages. Rerun the script when eBird updates its taxonomy. The CC0
+illustrations repo's `especies.csv` still uses BirdNET's names.

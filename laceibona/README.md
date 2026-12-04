@@ -33,6 +33,7 @@ as the weather station (`../LaCeibona_weatherstation`).
 | `site/_headers` | Cloudflare Pages caching rules |
 | `site/art/` | built by `tools/build_art.py`; do not edit by hand |
 | `tools/build_art.py` | PNG illustrations → WebP, `manifest.json` (English and Spanish credit), aliases, attribution |
+| `tools/build_names.py` | Costa Rican Spanish names from eBird (`es_CR`) → `site/nombres_cr.json`; run by hand, commit the JSON |
 | `deploy.sh` | builds the art, assembles `dist/`, deploys to Pages |
 | `PROJECT_NOTES.md` | what was decided and why |
 
@@ -49,8 +50,10 @@ See `git log upstream/main..main`. In short:
 4. No Settings panel: an About panel holds the station and the credits.
    Settings stored by visits before the change are cleared.
 5. Spanish by default, English on the switch beside About or with `?lang=en`
-   (`?lang=es` forces Spanish). Spanish species names come from BirdWeather
-   (BirdNET's list), descriptions from Spanish Wikipedia, falling back to
+   (`?lang=es` forces Spanish). Spanish species names are the Costa Rican
+   ones from eBird's `es_CR` locale (`site/nombres_cr.json`, built by
+   `tools/build_names.py`), falling back to BirdWeather's (BirdNET's list);
+   descriptions from Spanish Wikipedia, falling back to
    English. The strings are in `STRINGS` near the top of the page's script.
 
 ## Taking a new Birdsong version
@@ -103,4 +106,4 @@ woodblock prints (Ohara Koson and others; Rijksmuseum, via Wikimedia Commons);
 reference photos from Wikipedia. Species notes, selection and retouching:
 Guillermo Durán. Other drawings: AvianVisitors library (MIT); Fugleramme by
 Arne Giacomo, CC BY-SA 4.0. Descriptions from Wikipedia, CC BY-SA. Spanish
-names from BirdNET, via BirdWeather. Typeface IM Fell English, SIL OFL.
+names: Costa Rican names from eBird (es_CR); others from BirdNET, via BirdWeather. Typeface IM Fell English, SIL OFL.

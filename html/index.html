@@ -296,13 +296,13 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
   <div data-lang="es">
   <p>Las aves que escucha la estación BirdNET-Pi de La Ceibona, dibujadas en una sola lámina. Las detecciones vienen de la <a href="https://app.birdweather.com/stations/32084" target="_blank" rel="noopener">estación 32084</a> de BirdWeather, que es pública, y se consultan cada minuto.</p>
   <p class="credits">Ilustraciones para La Ceibona generadas con IA (Google Gemini 2.5 Flash Image) con el proceso de <a href="https://github.com/adamoberley/HABirdDashboard" target="_blank" rel="noopener">HABirdDashboard</a> (basado en <a href="https://github.com/Twarner491/AvianVisitors" target="_blank" rel="noopener">AvianVisitors</a> de Teddy Warner), al estilo de los grabados japoneses kach&#333;-e de dominio público (Ohara Koson y otros; Rijksmuseum, vía Wikimedia Commons); fotos de referencia de Wikipedia. Notas de especies, selección y retoque: Guillermo Dur&aacute;n. Son de dominio público (CC0): <a href="https://github.com/GuiAlDuS/laceibona-aves-ilustraciones" target="_blank" rel="noopener">descárguelas</a>.</p>
-  <p class="credits">Las especies no dibujadas para La Ceibona usan la biblioteca kach&#333;-e de AvianVisitors y sus colaboradores, distribuida con HABirdDashboard (MIT). Otras láminas: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> de Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) y Wikimedia Commons. Descripciones de Wikipedia, CC BY-SA. Nombres en español de BirdNET, vía BirdWeather. Tipografía IM Fell English, SIL OFL.</p>
+  <p class="credits">Las especies no dibujadas para La Ceibona usan la biblioteca kach&#333;-e de AvianVisitors y sus colaboradores, distribuida con HABirdDashboard (MIT). Otras láminas: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> de Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) y Wikimedia Commons. Descripciones de Wikipedia, CC BY-SA. Nombres en español de Costa Rica según eBird (es_CR); los demás, de BirdNET vía BirdWeather. Tipografía IM Fell English, SIL OFL.</p>
   <p class="credits">Hecho con <a href="https://github.com/dopeytree/birdsong" target="_blank" rel="noopener">Birdsong</a> v0.42 de <a href="https://ed-stone.co.uk" target="_blank" rel="noopener">Ed Stone</a> (MIT). <a href="https://github.com/GuiAlDuS/birdsong" target="_blank" rel="noopener">Código de este sitio</a>.</p>
   </div>
   <div data-lang="en" hidden>
   <p>The birds heard by the BirdNET-Pi station at La Ceibona, drawn as one plate. Detections come from public BirdWeather <a href="https://app.birdweather.com/stations/32084" target="_blank" rel="noopener">station 32084</a> and are checked every minute.</p>
   <p class="credits">Illustrations for La Ceibona generated with AI (Google Gemini 2.5 Flash Image) using the <a href="https://github.com/adamoberley/HABirdDashboard" target="_blank" rel="noopener">HABirdDashboard</a> pipeline (based on Teddy Warner&rsquo;s <a href="https://github.com/Twarner491/AvianVisitors" target="_blank" rel="noopener">AvianVisitors</a>), in the style of public-domain Japanese kach&#333;-e woodblock prints (Ohara Koson and others; Rijksmuseum, via Wikimedia Commons); reference photos from Wikipedia. Species notes, selection and retouching: Guillermo Dur&aacute;n. They are in the public domain (CC0): <a href="https://github.com/GuiAlDuS/laceibona-aves-ilustraciones" target="_blank" rel="noopener">download them</a>.</p>
-  <p class="credits">Species not drawn for La Ceibona use the kach&#333;-e library of AvianVisitors and its artwork contributors, as distributed with HABirdDashboard (MIT). Any other plates: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> by Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) and Wikimedia Commons. Descriptions from Wikipedia, CC BY-SA. Spanish names from BirdNET, via BirdWeather. Typeface IM Fell English, SIL OFL.</p>
+  <p class="credits">Species not drawn for La Ceibona use the kach&#333;-e library of AvianVisitors and its artwork contributors, as distributed with HABirdDashboard (MIT). Any other plates: <a href="https://github.com/arnegiacomo/fugleramme" target="_blank" rel="noopener">Fugleramme</a> by Arne Giacomo (CC BY-SA 4.0), <i>Nederlandsche Vogelen</i> (Koninklijke Bibliotheek) and Wikimedia Commons. Descriptions from Wikipedia, CC BY-SA. Spanish names: Costa Rican names from eBird (es_CR); others from BirdNET, via BirdWeather. Typeface IM Fell English, SIL OFL.</p>
   <p class="credits">Made with <a href="https://github.com/dopeytree/birdsong" target="_blank" rel="noopener">Birdsong</a> v0.42 by <a href="https://ed-stone.co.uk" target="_blank" rel="noopener">Ed Stone</a> (MIT). <a href="https://github.com/GuiAlDuS/birdsong" target="_blank" rel="noopener">This site&rsquo;s code</a>.</p>
   </div>
 </dialog>
@@ -414,11 +414,23 @@ const STRINGS = {
   }
 };
 const t = (k, ...a) => { const v = STRINGS[LANG][k]; return typeof v === "function" ? v(...a) : v; };
-/* A species' Spanish name, as BirdWeather gives it (BirdNET's list), without
-   the "(grupo ...)" BirdNET adds to some. Empty in English or when missing. */
+/* A species' Spanish name. First the Costa Rican name (nombres_cr.json, built
+   by laceibona/tools/build_names.py from eBird's es_CR names), looked up by
+   scientific name or its BirdNET alias; otherwise the one BirdWeather gives
+   (BirdNET's list), without the "(grupo ...)" BirdNET adds to some. Empty in
+   English or when missing. */
+const CR_NAMES = {};
+async function loadCrNames() {
+  if (!ES) return;
+  try { const r = await fetch("nombres_cr.json"); if (r.ok) Object.assign(CR_NAMES, await r.json()); } catch (e) {}
+}
 const esName = s => {
-  const n = ES ? (((s.translations || [])[0] || {}).commonName || "") : "";
-  return n && n !== s.scientificName ? n.replace(/\s*\(grupo [^)]*\)\s*$/, "") : "";
+  if (!ES) return "";
+  const sci = s.scientificName || "";
+  const cr = CR_NAMES[sci] || (FR.alias[sci] && CR_NAMES[FR.alias[sci]]);
+  if (cr) return cr;
+  const n = ((s.translations || [])[0] || {}).commonName || "";
+  return n && n !== sci ? n.replace(/\s*\(grupo [^)]*\)\s*$/, "") : "";
 };
 
 /* ===================================================================
@@ -1623,7 +1635,7 @@ function applyLang() {
 applyLang();
 applyOptions();
 renderHeading();
-Promise.all([loadFugleramme(), loadSource()]).then(() => refresh(true));
+Promise.all([loadFugleramme(), loadSource(), loadCrNames()]).then(() => refresh(true));
 // a station that was down is asked again, and takes the plate back when it answers
 setInterval(() => { if (!document.hidden && !forcedDemo) refresh(false); }, CONFIG.refreshSeconds * 1000);
 </script>
