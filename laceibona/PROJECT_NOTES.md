@@ -272,7 +272,7 @@ headless Chromium locally, on the preview (`492b97c6`) and on production
 Birdsong has no setting for the title; it is written in `index.html`. At the
 user's request the heading "Birdsong" became "Birds at La Ceibona", with
 "Mojón de Esparza, Puntarenas, Costa Rica" beneath it, and a line
-"Monitoring birds on a Raspberry Pi and BirdNET since 14 November 2026." The
+"Monitoring bird songs with a Raspberry Pi and BirdNET since 14 November 2026." The
 date is the station's first BirdWeather detection, used for the user's
 "since ...."; change it in `index.html` if the Pi ran earlier. The browser tab
 reads "Birds at La Ceibona". Settings → "title" hides the new line with the
@@ -392,3 +392,11 @@ panel, and make Spanish the default.
   request. Production checked headless in both languages: 44 drawn birds in
   the seven-day view, no errors. The user is redrawing some species and will
   say when to update.
+
+## Tagline wording (2026-12-04)
+
+The line under the heading now reads "Monitoreando los cantos de las aves con
+una Raspberry Pi y BirdNET desde el 14 de noviembre de 2026." / "Monitoring
+bird songs with a Raspberry Pi and BirdNET since 14 November 2026." Shipped
+with the Little Tinamou drawings. Deployed `test` (`6ccef9f2`), then `main`
+(`04856a97`); production checked with curl.
