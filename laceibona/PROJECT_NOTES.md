@@ -423,5 +423,6 @@ with a Costa Rican name), with an `OVERRIDES` dict for names chosen by hand
 scientific name, then its BirdNET alias, then falls back to BirdWeather's name.
 All 48 drawn species have an es_CR name. Not the colloquial names (yigüirro,
 pecho amarillo...); those could go in `OVERRIDES`. Credits updated in both
-languages. Rerun the script when eBird updates its taxonomy. The CC0
+languages. Deployed `test` (`3e6726b1`), then `main` (`f15b7478`); both
+checked with curl. Rerun the script when eBird updates its taxonomy. The CC0
 illustrations repo's `especies.csv` still uses BirdNET's names.
