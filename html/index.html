@@ -103,11 +103,11 @@ body.no-mark .bird.newest::after{display:none}
 @keyframes along{to{left:100%}}
 @media (prefers-reduced-motion:reduce){#load::after{animation:none}}
 
-#tip{position:fixed;z-index:20;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--rule),0 6px 18px rgba(60,40,10,.18);padding:.45rem .8rem .5rem;text-align:center;line-height:1.25;opacity:0;transition:opacity .12s;max-width:16rem}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--paper);border:1px solid var(--rule);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--rule),0 6px 18px rgba(60,40,10,.18);padding:.45em .8em .5em;font-size:clamp(1rem,.5vw + .6rem,1.4rem);text-align:center;line-height:1.25;opacity:0;transition:opacity .12s;max-width:18em}   /* grows with the window: about 20% larger on a 1920px screen, 40% at 2560px */
 #tip.on{opacity:1}
-#tip b{font-weight:400;font-size:1.05rem;display:block}
-#tip i{color:var(--sepia);font-size:.9rem;display:block}
-#tip span{color:var(--madder);font-size:.9rem}
+#tip b{font-weight:400;font-size:1.05em;display:block}
+#tip i{color:var(--sepia);font-size:.9em;display:block}
+#tip span{color:var(--madder);font-size:.9em}
 
 /* ---------- caption and index ---------- */
 #caption{text-align:center;font-style:italic;color:var(--sepia);font-size:.98rem;margin:.6rem auto 0;padding:0 1rem;max-width:44rem}
@@ -173,6 +173,12 @@ dialog::backdrop{background:rgba(42,36,28,.55)}
 #card figcaption{font-size:.82rem;color:var(--sepia);margin-top:.5rem;line-height:1.35}
 #card h3{font-weight:400;font-size:2rem;line-height:1.1;margin:.6rem 0 0}
 #card .sci{font-style:italic;color:var(--sepia);font-size:1.15rem;margin:.15rem 0 1rem}
+#card h3.lat{font-style:italic}                       /* Spanish: the Latin name leads, the official name goes below it */
+#card .sci.off{font-style:normal}
+#card .sci:has(+ p:not([hidden])){margin-bottom:.1rem}
+#dOther:has(+ #dVern:not([hidden])){margin-bottom:.1rem}
+#dOther,#dVern{color:var(--sepia);font-size:1.05rem;margin:0 0 1rem}
+#latestName.lat{font-style:italic}
 dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1.2rem;margin:0 0 1.2rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem 0}
 dt{color:var(--sepia);font-style:italic}
 dd{margin:0}
@@ -269,6 +275,8 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
     <div>
       <h3 id="dName"></h3>
       <p class="sci" id="dSci"></p>
+      <p id="dOther" hidden></p>
+      <p id="dVern" hidden></p>
       <p id="dBlurb"></p>
       <dl id="dFacts"></dl>
       <p id="dNotes"></p>
@@ -356,7 +364,7 @@ const STRINGS = {
     nothingToday: "Todavía no se ha escuchado nada hoy. La lámina se llena a medida que cantan las aves. <button id='wk'>Ver los últimos siete días</button>",
     noDetections: "No hay detecciones en este periodo.", asking: "Consultando la estación…", nothingYet: "Todavía no se ha escuchado nada.",
     over: { today: "hoy", week: "en siete días", month: "en treinta días", all: "desde el inicio" },
-    plateOf: n => "Lámina de " + n, viewSource: "Ver la fuente", noPlateFound: "No se encontró una lámina para esta especie.",
+    plateOf: n => "Lámina de " + n, vernacular: n => "Nombre popular: " + n, otherLang: n => "En inglés: " + n, viewSource: "Ver la fuente", noPlateFound: "No se encontró una lámina para esta especie.",
     anotherPlate: "Otra lámina",
     hoursToday: "Cantos por hora, hoy", hoursPeriod: "Cantos por hora del día, en este periodo", hoursWeek: "Cantos por hora del día, últimos siete días",
     in100: " de 100", heard: "Escuchada", firstHeard: "Primera vez", lastHeard: "Última vez",
@@ -395,7 +403,7 @@ const STRINGS = {
     nothingToday: "Nothing heard yet today. The plate fills in as birds call. <button id='wk'>Look at the last seven days</button>",
     noDetections: "No detections in this period.", asking: "Asking the station…", nothingYet: "Nothing heard yet.",
     over: { today: "today", week: "over seven days", month: "over thirty days", all: "since records began" },
-    plateOf: n => "Plate of " + n, viewSource: "View the source", noPlateFound: "No plate has been found for this species.",
+    plateOf: n => "Plate of " + n, vernacular: n => "Known locally as: " + n, otherLang: n => "In Spanish: " + n, viewSource: "View the source", noPlateFound: "No plate has been found for this species.",
     anotherPlate: "Another plate",
     hoursToday: "Calls by hour, today", hoursPeriod: "Calls by hour of the day, over this period", hoursWeek: "Calls by hour of the day, the last seven days",
     in100: " in 100", heard: "Heard", firstHeard: "First heard", lastHeard: "Last heard",
@@ -417,15 +425,18 @@ const t = (k, ...a) => { const v = STRINGS[LANG][k]; return typeof v === "functi
 /* A species' Spanish name. First the Costa Rican name (nombres_cr.json, built
    by laceibona/tools/build_names.py from eBird's es_CR names), looked up by
    scientific name or its BirdNET alias; otherwise the one BirdWeather gives
-   (BirdNET's list), without the "(grupo ...)" BirdNET adds to some. Empty in
-   English or when missing. */
+   (BirdNET's list), without the "(grupo ...)" BirdNET adds to some. Empty
+   when missing. Used in both languages: the detail card shows it in English too. */
 const CR_NAMES = {};
+/* Popular Costa Rican names (yigüirro, cristofué...), kept by hand in
+   laceibona/site/vernaculos_cr.json; shown on the detail card in both languages. */
+const CR_VERN = {};
 async function loadCrNames() {
-  if (!ES) return;
-  try { const r = await fetch("nombres_cr.json"); if (r.ok) Object.assign(CR_NAMES, await r.json()); } catch (e) {}
+  const get = async (f, into) => { try { const r = await fetch(f); if (r.ok) Object.assign(into, await r.json()); } catch (e) {} };
+  await Promise.all([get("nombres_cr.json", CR_NAMES), get("vernaculos_cr.json", CR_VERN)]);
 }
+const vernName = sci => CR_VERN[sci] || (FR.alias[sci] && CR_VERN[FR.alias[sci]]) || "";
 const esName = s => {
-  if (!ES) return "";
   const sci = s.scientificName || "";
   const cr = CR_NAMES[sci] || (FR.alias[sci] && CR_NAMES[FR.alias[sci]]);
   if (cr) return cr;
@@ -754,11 +765,12 @@ async function fetchSpeciesBW(ms) {
     if (!d.station) throw new Error(t("bwNoStation", SOURCE.bw));
     BW.since = bwDate(d.station.earliestDetectionAt); BW.tz = d.station.timezone || ""; BW.checked = true;
   }
-  const d = await gql("query($ids:[ID!],$p:InputDuration){topSpecies(stationIds:$ids,period:$p,limit:500){count speciesId species{commonName scientificName thumbnailUrl" + (ES ? ' translations(locale:"es"){... on SpeciesTranslation{commonName}}' : "") + "}}}",
+  const d = await gql("query($ids:[ID!],$p:InputDuration){topSpecies(stationIds:$ids,period:$p,limit:500){count speciesId species{commonName scientificName thumbnailUrl translations(locale:\"es\"){... on SpeciesTranslation{commonName}}}}}",
     { ids: [SOURCE.bw], p: bwPeriod(period) }, ms);
   return (d.topSpecies || []).map(o => {
     const s = o.species || {};
-    return { sci: s.scientificName || "", common: esName(s) || s.commonName || s.scientificName || t("unnamed"), count: Number(o.count || 0), bwId: o.speciesId,
+    const es = esName(s), en = s.commonName && s.commonName !== s.scientificName ? s.commonName : "";
+    return { sci: s.scientificName || "", common: (ES ? es || en : en || es) || s.scientificName || t("unnamed"), es, en, count: Number(o.count || 0), bwId: o.speciesId,
       first: "", last: "", hourly: null, maxConf: 0, avgConf: 0, daysKnown: 0, thumb: s.thumbnailUrl || "" };
   }).filter(s => s.sci && s.count > 0 && notHidden(s)).sort((a, b) => b.count - a.count);
 }
@@ -1354,13 +1366,15 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
 let latestOf = "";
 async function renderLatest() {
   if (!SINGLE[view]) return;
-  if (!species.length) { latestOf = ""; $("#latestName").textContent = t("nothingYet"); $("#latestFig").replaceChildren(); return; }
+  if (!species.length) { latestOf = ""; $("#latestName").textContent = t("nothingYet"); $("#latestName").classList.remove("lat"); $("#latestFig").replaceChildren(); return; }
   // the list arrives sorted by how often each bird called, so its ends are the most and least heard
   const sp = view === "top" ? species[0]
     : view === "rare" ? species[species.length - 1]
     : species.reduce((a, b) => ts(b.last) > ts(a.last) ? b : a, species[0]);
-  $("#latestName").textContent = sp.common;
-  $("#latestSci").textContent = sp.sci;
+  $("#latestName").textContent = ES ? sp.sci : sp.common;   // Spanish: only the Latin name
+  $("#latestName").classList.toggle("lat", ES);
+  $("#latestSci").textContent = ES ? "" : sp.sci;
+  $("#latestSci").hidden = ES;
   const line = view === "latest" ? clockTime(sp.last) : calls(sp.count) + " " + (OVER[period] || "");
   $("#latestWhen").textContent = line;
   $("#latestWhen").style.display = (view === "latest" ? opt.time && line : opt.count) ? "" : "none";
@@ -1375,7 +1389,15 @@ const detail = $("#detail");
 async function openDetail(sp) {
   tip.classList.remove("on");
   const f = figures.get(sp.sci), plate = f ? f.plate : (await choosePlates(sp))[0];
-  $("#dName").textContent = sp.common; $("#dSci").textContent = sp.sci;
+  // Spanish: Latin, official Costa Rican name, English name. English: English name, Latin, official Spanish name.
+  // Both then give the popular Costa Rican name. A line with nothing to show is left out.
+  $("#dName").textContent = ES ? sp.sci : sp.common; $("#dSci").textContent = ES ? (sp.common !== sp.sci ? sp.common : "") : sp.sci;
+  const other = ES ? sp.en : sp.es;
+  $("#dOther").textContent = other ? t("otherLang", other) : ""; $("#dOther").hidden = !other;
+  detail.dataset.sci = sp.sci;   // which bird the card shows; the late parts (description, recordings, plates) check it
+  $("#dName").classList.toggle("lat", ES); $("#dSci").classList.toggle("off", ES);
+  const vern = vernName(sp.sci);
+  $("#dVern").textContent = vern ? t("vernacular", vern) : ""; $("#dVern").hidden = !vern;
   const img = $("#dImg");
   img.style.display = plate ? "" : "none";
   if (plate) { img.src = plate.large || plate.src; img.alt = t("plateOf", sp.common); img.classList.toggle("ink", !!plate.ready); }
@@ -1390,7 +1412,7 @@ async function openDetail(sp) {
   if (!detail.open) detail.showModal();
   loadBlurb(sp);
   const alts = [...frPlates(sp.sci), ...kbPlates(sp.sci), ...(await commonsPlates(sp.sci, sp.common))];
-  if ($("#dSci").textContent !== sp.sci || alts.length < 2 && !(alts.length === 1 && (!plate || plate.src !== alts[0].src))) return;
+  if (detail.dataset.sci !== sp.sci || alts.length < 2 && !(alts.length === 1 && (!plate || plate.src !== alts[0].src))) return;
   $("#altLabel").style.display = "";
   $("#alts").replaceChildren(...alts.map(a => {
     const b = document.createElement("button"); b.title = a.file || ""; b.setAttribute("aria-pressed", String(!!plate && plate.src === a.src));
@@ -1468,7 +1490,7 @@ async function loadBlurb(sp) {
       store.set(key, b);
     } catch (e) { return; }
   }
-  if (!b.text || $("#dSci").textContent !== sp.sci) return;   // the card still shows this bird
+  if (!b.text || detail.dataset.sci !== sp.sci) return;   // the card still shows this bird
   $("#dBlurb").innerHTML = esc(b.text) + (b.url ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">Wikipedia</a>' : "");
 }
 
@@ -1481,7 +1503,7 @@ player.addEventListener("timeupdate", () => { if (player.dataset.end && player.c
 async function getJSON(path) { const r = await fetch(server + path, { headers: { Accept: "application/json" } }); if (!r.ok) throw new Error(r.status); return r.json(); }
 
 async function loadExtras(sp) {
-  const still = () => detail.open && $("#dSci").textContent === sp.sci;
+  const still = () => detail.open && detail.dataset.sci === sp.sci;
   const q = encodeURIComponent(sp.sci), today = ymd(new Date()), from = ymd(daysAgo(29));
   const dayLabel = d => new Date(d + "T12:00").toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
 

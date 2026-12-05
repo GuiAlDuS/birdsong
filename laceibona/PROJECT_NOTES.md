@@ -435,3 +435,33 @@ may be a misidentification, as it is mainly a Caribbean-slope bird). The build
 reported 71 heard species, none undrawn (52 with our own art). Deployed `test`
 (`531509ff`), then `main` (`1a573ecf`); production checked with curl (both
 WebPs byte-identical to the build, manifest has both entries).
+
+## Names on the species card, popular names, larger hover box (2026-12-05)
+
+The user asked for every name on the detail card, in this order:
+- Spanish: *Latin* (main line), official Costa Rican name (eBird es_CR),
+  "En inglés: ..." (English name), "Nombre popular: ..." (popular name).
+- English: English name, *Latin*, "In Spanish: ..." (official Costa Rican
+  name), "Known locally as: ...".
+The "latest heard" view shows only the Latin name in Spanish; English is as
+before. The popular names (yigüirro, cristofué, yuré...) have no data source, so
+they are kept by hand in `site/vernaculos_cr.json` (scientific name -> text,
+looked up also through the BirdNET alias). It starts with 13 names Claude was
+sure of; the user will review and extend it. `nombres_cr.json` now loads in both
+languages and the BirdWeather query always asks for the Spanish translation.
+
+Bug found on `test`: the card's late parts (Wikipedia description, extra
+details and recordings, other plates) checked "still the same bird?" by
+comparing `#dSci`'s text to the Latin name, which broke once that line held the
+Spanish name. They now check `detail.dataset.sci`.
+
+The hover box (`#tip`) now grows with the window (`clamp(1rem, .5vw + .6rem,
+1.4rem)`): unchanged on a laptop, about 20% larger at 1920px, 40% at 2560px.
+
+Own drawings of a newly heard Least Bittern (*Ixobrychus exilis*, BirdNET
+alias *Botaurus exilis*, PNGs saved 12-05 09:43) went out with this deploy: 72
+heard species, 53 with our own art, 19 still on the library's.
+
+Rule from the user (2026-12-05): always use the user's own illustrations
+(`HomeAssistant/Aves/arte/illustrations/`). `build_art.py` already prefers them
+over the library; the library only covers species not yet drawn.
