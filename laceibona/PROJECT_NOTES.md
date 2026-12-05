@@ -426,3 +426,12 @@ pecho amarillo...); those could go in `OVERRIDES`. Credits updated in both
 languages. Deployed `test` (`3e6726b1`), then `main` (`f15b7478`); both
 checked with curl. Rerun the script when eBird updates its taxonomy. The CC0
 illustrations repo's `especies.csv` still uses BirdNET's names.
+
+## Art update (2026-12-04): Montezuma Oropendola
+
+New own drawings of Montezuma Oropendola (*Psarocolius montezuma*, heard
+12-04; HA pipeline card lc32, `HA_AVES.md` changelog 2026-12-04; the detection
+may be a misidentification, as it is mainly a Caribbean-slope bird). The build
+reported 71 heard species, none undrawn (52 with our own art). Deployed `test`
+(`531509ff`), then `main` (`1a573ecf`); production checked with curl (both
+WebPs byte-identical to the build, manifest has both entries).
