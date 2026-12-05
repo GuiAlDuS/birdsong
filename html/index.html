@@ -915,9 +915,13 @@ async function commonsPlates(sci, common) {
 
 /* Plates to try for a species, best first. */
 async function choosePlates(sp) {
-  const chosen = store.get("choice." + sp.sci);
-  if (chosen) return [chosen];
   const fr = frPlates(sp.sci), kb = kbPlates(sp.sci);
+  // A plate picked on the card is kept in the browser with its credit in the language of that
+  // moment: take the plate from today's list, so the credit follows the page's language. A choice
+  // no longer in the list (say, a library drawing since replaced by our own) is forgotten.
+  const chosen = store.get("choice." + sp.sci);
+  const still = chosen && [...fr, ...kb].find(p => p.src === chosen.src);
+  if (still) return [still];
   if (fr.length) return [fr[0], ...kb.slice(0, 1)];
   if (kb.length) return [kb[0]];
   const c = await commonsPlates(sp.sci, sp.common);

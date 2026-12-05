@@ -465,3 +465,15 @@ heard species, 53 with our own art, 19 still on the library's.
 Rule from the user (2026-12-05): always use the user's own illustrations
 (`HomeAssistant/Aves/arte/illustrations/`). `build_art.py` already prefers them
 over the library; the library only covers species not yet drawn.
+
+## Fix: card credit in the wrong language (2026-12-05)
+
+The user saw the cuyeo's Spanish card credit the illustration in English. Cause:
+picking another plate on a card stored the plate in the browser
+(`choice.<sci>`) with its credit text in the language of that moment, and
+`choosePlates()` returned it as stored. Now the stored choice is matched by
+`src` against today's plate list, so the credit follows the page's language; a
+choice no longer in the list (a library drawing since replaced by our own) is
+forgotten. Checked all 71 shown species: every manifest entry has
+`credit_es`; every species has a Wikipedia summary in both es and en (so no
+Spanish card falls back to an English description); build: none undrawn.
