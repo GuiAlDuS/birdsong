@@ -483,3 +483,9 @@ Spanish card falls back to an English description); build: none undrawn.
 Own drawings of a newly heard Squirrel Cuckoo (*Piaya cayana*, PNGs saved
 12-05 18:37) deployed to production (deployment `78312a65`): 73 heard species,
 54 with our own art, none undrawn.
+
+## Own drawings of Black-billed Cuckoo (2026-12-06)
+
+Own drawings of a newly heard Black-billed Cuckoo (*Coccyzus erythropthalmus*,
+PNGs saved 12-06 08:26) deployed to production (deployment `37c041d1`): 73
+heard species, 55 with our own art, none undrawn.
