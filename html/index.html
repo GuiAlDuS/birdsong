@@ -77,6 +77,29 @@ body.mark-below .bird.newest:hover::after,body.mark-below .bird.newest:focus-vis
 body.mark-fade .bird.newest::after{display:none}
 body.mark-fade.has-newest:not(.no-mark) .bird.in:not(.newest){opacity:.6}
 body.no-mark .bird.newest::after{display:none}
+/* La Ceibona: a bird heard in the last five minutes stands before a red sun,
+   graded out to nothing like the bokashi of a woodblock print, and the sun sets
+   over those five minutes. It sits behind the figure, inside it (each figure
+   is its own layer, by its z-index), so it never covers the bird's own lines.
+   A call that comes in while the page is open makes the sun rise once. */
+.bird.recent::before{content:"";position:absolute;left:50%;top:48%;width:var(--disc,8rem);height:var(--disc,8rem);
+  transform:translate(-50%,-50%);border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(178,52,34,.36),rgba(178,52,34,.3) 52%,rgba(178,52,34,.12) 80%,rgba(178,52,34,0));
+  animation:sunset 300s cubic-bezier(.4,0,.9,.6) var(--age,0s) forwards}
+.bird.recent.bloom::before{animation:sunset 300s cubic-bezier(.4,0,.9,.6) var(--age,0s) forwards,sunrise 1.9s cubic-bezier(.2,.7,.2,1)}
+@keyframes sunset{from{opacity:1}to{opacity:0}}
+@keyframes sunrise{from{transform:translate(-50%,-50%) scale(.35)}to{transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bird.recent.bloom::before{animation:sunset 300s cubic-bezier(.4,0,.9,.6) var(--age,0s) forwards}}
+.bird.recent::after{display:none}   /* the sun says it already; the dot is left for the last bird when none is that recent */
+body.no-mark .bird.recent::before{display:none}
+/* and they are named under the periods, in the room the heading's first column
+   leaves there, so the line comes and goes without moving the plate */
+header>div:first-child,#plateno{grid-row:1/3}
+#now{grid-column:2;grid-row:2;width:0;min-width:100%;margin:.5rem 0 0;text-align:center;font-style:italic;color:var(--sepia);font-size:.95rem;line-height:1.4}
+#now:empty{display:none}
+#now button{font-style:italic;color:var(--madder);text-underline-offset:3px;text-decoration-color:rgba(140,59,42,.4)}
+#now button:hover,#now button:focus-visible{text-decoration-line:underline}
+body.no-periods #now{grid-row:1}
 .bird.ink>img{filter:url(#paperTint)}   /* tints the cut-out by the paper colour, as the detail card does, so its pale edge melts into the page */
 /* a plate the creature fills too much of to be cut from is drawn whole, white
    paper and all. Multiplying turns that white into whatever lies behind it,
@@ -116,10 +139,10 @@ h2{font-family:var(--caps);font-weight:400;font-size:1.25rem;letter-spacing:.06e
 h2::before,h2::after{content:"";display:inline-block;width:3.5rem;height:1px;background:var(--rule);vertical-align:middle;margin:0 .9rem}
 #index{columns:16rem;column-gap:2.6rem;list-style:none;margin:0 auto;padding:0}
 #index li{break-inside:avoid}
-#index button{display:flex;align-items:baseline;width:100%;text-align:left;padding:.08rem 0;gap:.4rem}
-#index button::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-.25em)}
+#index button{display:flex;align-items:baseline;align-items:last baseline;width:100%;text-align:left;padding:.08rem 0;gap:.4rem}
+#index button::after{content:"";order:1;flex:1;min-width:1rem;border-bottom:1px dotted var(--rule);transform:translateY(-.25em)}
 #index .n{order:2;color:var(--madder);font-variant-numeric:oldstyle-nums}
-#index li.newest .c{color:var(--madder)}   /* and its name in the index, to match */
+#index li.newest .c,#index li.recent .c{color:var(--madder)}   /* and its name in the index, to match */
 body.no-mark #index li.newest .c{color:inherit}
 #index button:hover .c{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 #index .x{font-style:italic;color:var(--sepia);font-size:.85rem}
@@ -213,8 +236,15 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
   body{font-size:16px}
   header{grid-template-columns:1fr}
   nav{grid-column:1;grid-row:auto;justify-content:flex-start}
-  #plateno{text-align:left;padding-top:0;grid-column:1;grid-row:auto}
-  #plateno button{margin-left:0;margin-right:.9rem}
+  /* the plate number and the links become a running head above the title, as
+     at the top of a page in a book of plates: one line, not two in the way
+     between the heading and the periods */
+  header>div:first-child{grid-row:auto}
+  #plateno{grid-column:1;grid-row:1;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    text-align:left;padding:0 0 .3rem;margin-bottom:.35rem;border-bottom:1px solid var(--rule);font-size:.95rem}
+  #pageLinks{display:flex;gap:1rem}
+  #now{grid-column:1;grid-row:auto;text-align:left;margin-top:.1rem}
+  #plateno button{margin:0}
   #plate,body.fit #plate{min-height:0;aspect-ratio:auto;margin-left:.4rem;margin-right:.4rem}
   body.fit #caption{display:block}
   #card{grid-template-columns:1fr;gap:1rem}
@@ -237,6 +267,7 @@ dd.big{color:var(--madder);font-size:1.3rem;line-height:1.2}
     <button data-p="month" aria-pressed="false" data-t="month">Treinta días</button>
     <button data-p="all" aria-pressed="false" data-t="all">Desde el inicio</button>
   </nav>
+  <p id="now" aria-live="polite"></p>
   <p id="notice"></p>
 </header>
 
@@ -352,6 +383,7 @@ const STRINGS = {
     specAlt: "Espectrograma de la grabación más reciente", midnight: "medianoche", noon: "mediodía",
     trendLabel: "Cantos por día, últimos treinta días", todayWord: "hoy", otherPlates: "Otras láminas de esta especie",
     span: (p, d) => ({ today: cap(d), week: "Los siete días hasta el " + d, month: "Los treinta días hasta el " + d, all: "Todos los días registrados, hasta el " + d })[p],
+    heardNow: n => (n > 1 ? "Se oyeron" : "Se oyó") + " en los últimos cinco minutos: ",
     totals: (n, c) => n + " especies, " + c + ".", plate: "Lámina", dayOf: (d, y) => "Día " + d + " de " + y,
     noPlate: "(sin lámina)", unnamed: "Sin nombre",
     noStation: "Aún no hay estación.", noAnswer: n => n + " no respondió.",
@@ -391,6 +423,7 @@ const STRINGS = {
     specAlt: "Spectrogram of the latest recording", midnight: "midnight", noon: "noon",
     trendLabel: "Calls each day, the last thirty days", todayWord: "today", otherPlates: "Other plates of this species",
     span: (p, d) => ({ today: d, week: "The seven days to " + d, month: "The thirty days to " + d, all: "Every day on record, to " + d })[p],
+    heardNow: () => "Heard in the last five minutes: ",
     totals: (n, c) => n + " species from " + c + ".", plate: "Plate", dayOf: (d, y) => "Day " + d + " of " + y,
     noPlate: "(no plate)", unnamed: "Unnamed",
     noStation: "No station yet.", noAnswer: n => n + " did not answer" + (server ? " at " + server : "") + ".",
@@ -765,13 +798,23 @@ async function fetchSpeciesBW(ms) {
     if (!d.station) throw new Error(t("bwNoStation", SOURCE.bw));
     BW.since = bwDate(d.station.earliestDetectionAt); BW.tz = d.station.timezone || ""; BW.checked = true;
   }
-  const d = await gql("query($ids:[ID!],$p:InputDuration){topSpecies(stationIds:$ids,period:$p,limit:500){count speciesId species{commonName scientificName thumbnailUrl translations(locale:\"es\"){... on SpeciesTranslation{commonName}}}}}",
+  /* La Ceibona: the totals carry no times, so the latest detections come in the
+     same question; they give each species heard lately its last-heard time,
+     which is what the glow on a bird heard in the last minutes reads. Fifty
+     reach back past five minutes even on a busy dawn. */
+  const d = await gql("query($ids:[ID!],$p:InputDuration){topSpecies(stationIds:$ids,period:$p,limit:500){count speciesId species{commonName scientificName thumbnailUrl translations(locale:\"es\"){... on SpeciesTranslation{commonName}}}}" +
+    " recent:detections(stationIds:$ids,first:50){nodes{timestamp species{scientificName}}}}",
     { ids: [SOURCE.bw], p: bwPeriod(period) }, ms);
+  const lastOf = new Map();
+  for (const n of (d.recent && d.recent.nodes) || []) {
+    const k = n.species && n.species.scientificName;
+    if (k && n.timestamp && !(ts(lastOf.get(k)) >= ts(n.timestamp))) lastOf.set(k, n.timestamp);
+  }
   return (d.topSpecies || []).map(o => {
     const s = o.species || {};
     const es = esName(s), en = s.commonName && s.commonName !== s.scientificName ? s.commonName : "";
     return { sci: s.scientificName || "", common: (ES ? es || en : en || es) || s.scientificName || t("unnamed"), es, en, count: Number(o.count || 0), bwId: o.speciesId,
-      first: "", last: "", hourly: null, maxConf: 0, avgConf: 0, daysKnown: 0, thumb: s.thumbnailUrl || "" };
+      first: "", last: lastOf.get(s.scientificName) || "", hourly: null, maxConf: 0, avgConf: 0, daysKnown: 0, thumb: s.thumbnailUrl || "" };
   }).filter(s => s.sci && s.count > 0 && notHidden(s)).sort((a, b) => b.count - a.count);
 }
 
@@ -1105,7 +1148,8 @@ function layout() {
   document.body.classList.toggle("fit", fit);
   sizeIndex();
   document.body.classList.remove("has-newest");   // set below, once a drawn creature turns out to be the latest
-  if (!opt.plate) { plateEl.style.height = ""; return; }
+  renderNow();   // before the plate is fitted to what the heading leaves
+  if (!opt.plate) { plateEl.style.height = ""; updateRecent(); return; }
   const shown = plateList().filter(s => figures.has(s.sci));
   fitPlate(shown.length);
   const CW = plateEl.clientWidth;
@@ -1158,6 +1202,7 @@ function layout() {
   });
   for (const [, f] of figures) if (!onPlate.has(f.button)) { f.button.classList.remove("in"); f.button.remove(); }
   firstReveal = false;
+  updateRecent();
 }
 
 function showTip(sp, x, y) {
@@ -1214,11 +1259,62 @@ function newestSci() {
   return best;
 }
 
+/* La Ceibona: every creature heard in the last five minutes glows, a red sun
+   behind it as in a kachō-e print, fading as its call grows older; a bird that
+   calls again comes back to full strength. Several in the same minute all glow
+   at once. The fading is the stylesheet's own five-minute animation, started
+   that far back (a negative delay) so that it is right whenever the page was
+   opened; this only starts it again on a new call and names the birds above
+   the plate. Called after each drawing and twice a minute, so a glow that has
+   run out also leaves the list. */
+const RECENT_MS = 5 * 60e3;
+const heardAgo = sp => { const at = ts(sp.last); return at ? Date.now() - at : Infinity; };
+const recentList = () => demo ? [] : species.filter(sp => heardAgo(sp) < RECENT_MS).sort((a, b) => heardAgo(a) - heardAgo(b));
+// the sun: a little wider than the bird, but not so wide on the largest that it washes out the plate
+const sunSize = b => Math.round(Math.min(280, Math.max(84, 1.2 * Math.max(b.offsetWidth, b.offsetHeight)))) + "px";
+let glowSeen = null;   // last-heard times already shown, so only a call that arrives while the page is open blooms
+function updateRecent() {
+  const recent = recentList(), on = new Set(recent.map(sp => sp.sci)), seen = new Map();
+  for (const sp of species) {
+    const f = figures.get(sp.sci), b = f && f.button;
+    if (!b || !b.isConnected) continue;
+    const ago = heardAgo(sp), isOn = on.has(sp.sci);
+    if (isOn && b.dataset.glowFor !== sp.last) {
+      b.classList.remove("recent", "bloom"); void b.offsetWidth;   // start the fade again from this call
+      b.style.setProperty("--age", -Math.round(ago / 1000) + "s");
+      b.style.setProperty("--disc", sunSize(b));
+      if (glowSeen && glowSeen.get(sp.sci) !== sp.last && ago < 2.5 * 60e3) {
+        b.classList.add("bloom"); setTimeout(() => b.classList.remove("bloom"), 2000);
+      }
+      b.dataset.glowFor = sp.last;
+    } else if (isOn) b.style.setProperty("--disc", sunSize(b));
+    if (!isOn) delete b.dataset.glowFor;
+    b.classList.toggle("recent", isOn);
+    seen.set(sp.sci, sp.last);
+  }
+  if (!demo && species.length) glowSeen = seen;
+  document.querySelectorAll("#index li").forEach(li => li.classList.toggle("recent", on.has(li.dataset.sci)));
+}
+function renderNow() {
+  const recent = recentList(), line = $("#now");
+  if (!recent.length) { line.replaceChildren(); return; }
+  const names = recent.map(sp => { const b = document.createElement("button"); b.textContent = sp.common; b.addEventListener("click", () => openDetail(sp)); return b; });
+  const parts = new Intl.ListFormat(LOCALE, { type: "conjunction" }).formatToParts(names.map((_, i) => String(i)));
+  line.replaceChildren(t("heardNow", recent.length), ...parts.map(p => p.type === "element" ? names[+p.value] : p.value), ".");
+}
+setInterval(() => {
+  if (document.hidden) return;
+  const head = document.querySelector("header"), before = head.offsetHeight;
+  renderNow();
+  if (head.offsetHeight !== before && species.length) layout(); else updateRecent();   // a heading that changed height re-fits the plate
+}, 30e3);
+
 function renderIndex() {
   const newest = newestSci();
   $("#index").replaceChildren(...listed().map(sp => {
     const li = document.createElement("li"), b = document.createElement("button"), f = figures.get(sp.sci);
     if (sp.sci === newest) li.className = "newest";
+    li.dataset.sci = sp.sci;
     b.innerHTML = '<span class="c">' + esc(sp.common) + (f && f.blank ? ' <span class="x">' + t("noPlate") + '</span>' : "") + '</span><span class="n">' + sp.count.toLocaleString(LOCALE) + "</span>";
     b.title = sp.sci; b.addEventListener("click", () => openDetail(sp)); li.append(b); return li;
   }));
@@ -1303,7 +1399,7 @@ async function refresh(initial) {
       for (const [, f] of figures) f.button.remove();
       statusEl.innerHTML = period === "today" ? t("nothingToday") : t("noDetections");
       const wk = $("#wk"); if (wk) wk.addEventListener("click", () => setPeriod("week"));
-      renderIndex(); busy = false; return;
+      renderIndex(); renderNow(); updateRecent(); busy = false; return;
     }
     const top = opt.plate ? plateList() : [], missing = top.filter(s => !figures.has(s.sci));
     let done = 0;

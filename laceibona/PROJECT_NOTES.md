@@ -489,3 +489,27 @@ Own drawings of a newly heard Squirrel Cuckoo (*Piaya cayana*, PNGs saved
 Own drawings of a newly heard Black-billed Cuckoo (*Coccyzus erythropthalmus*,
 PNGs saved 12-06 08:26) deployed to production (deployment `37c041d1`): 73
 heard species, 55 with our own art, none undrawn.
+
+## Red sun for birds heard in the last five minutes; phone heading; index counts (2026-12-06)
+
+- **Why the old "newest" dot never showed:** BirdWeather's `topSpecies` gives
+  totals with no times, so every species had `last: ""`. The same GraphQL
+  request now also asks for the station's 50 latest `detections`; each species
+  among them gets its last-heard time (which also fills "last heard" on the
+  card and makes the old dot work).
+- **Red sun:** every species heard in the last 5 minutes (`RECENT_MS`) gets a
+  soft madder disc behind it (`.bird.recent::before`, bokashi gradient, capped
+  at 280 px by `sunSize`). It fades over 5 minutes with a CSS animation started
+  at a negative delay equal to the call's age, so it is right whenever the page
+  was opened; a new call restarts it. A call that arrives while the page is
+  open makes the sun rise once (`.bloom`, off with reduced motion). Several
+  species in one minute all glow, each by its own age. `updateRecent()` runs
+  after each layout and every 30 s.
+- **Line under the periods (`#now`):** "Se oyeron en los últimos cinco
+  minutos: …", newest first, each name opening its card; in the heading's
+  middle column so it does not move the plate. Recent names are red in the
+  index too.
+- **Phone:** plate number and links are one running-head line above the title.
+- **Index:** a wrapped name keeps its count on its last line (`last baseline`).
+- Tested with Playwright by shifting detection times; test `94a1a773`,
+  production `7d54aedc`.
