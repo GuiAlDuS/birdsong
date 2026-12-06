@@ -37,7 +37,7 @@ What was checked:
   Birdsong's documented behaviour, not something we changed): spectrograms,
   weather at the time, family and order, local seasonal abundance, surest
   identification, "new to the station" notes. "Calls by hour" only covers the
-  last seven days; "first heard" is a date, not a time.
+  last seven days. The card no longer shows "first heard" at all.
 - **Not usable directly:** the Raspberry Pi runs BirdNET-Pi, and Birdsong only
   understands BirdNET-Go or BirdWeather. Reading through BirdWeather (which
   the Pi already uploads to) is the route.

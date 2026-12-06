@@ -169,8 +169,6 @@ plate, the index, calls each day, last heard, how long the species has
 been known at the station, and the latest recordings with playback (just
 the call, with a second either side) all work. Some things differ:
 
-- **First heard** is a date rather than a time: BirdWeather lists
-  detections newest first and can't be asked for the oldest.
 - **Calls by hour** covers today or the last seven days. BirdWeather only
   groups by the hour over about a week, so for thirty days and since
   records began the chart shows the last seven days, and says so.

@@ -399,7 +399,7 @@ const STRINGS = {
     plateOf: n => "Lámina de " + n, vernacular: n => "Nombre popular: " + n, otherLang: n => "En inglés: " + n, viewSource: "Ver la fuente", noPlateFound: "No se encontró una lámina para esta especie.",
     anotherPlate: "Otra lámina",
     hoursToday: "Cantos por hora, hoy", hoursPeriod: "Cantos por hora del día, en este periodo", hoursWeek: "Cantos por hora del día, últimos siete días",
-    in100: " de 100", heard: "Escuchada", firstHeard: "Primera vez", lastHeard: "Última vez",
+    in100: " de 100", heard: "Escuchada", lastHeard: "Última vez",
     surest: "Identificación más segura", usual: "Confianza habitual", known: "En esta estación",
     knownDays: n => n === 1 ? "desde ayer" : "desde hace " + n.toLocaleString(LOCALE) + " días",
     family: "Familia", order: "Orden", standing: "Presencia",
@@ -439,7 +439,7 @@ const STRINGS = {
     plateOf: n => "Plate of " + n, vernacular: n => "Known locally as: " + n, otherLang: n => "In Spanish: " + n, viewSource: "View the source", noPlateFound: "No plate has been found for this species.",
     anotherPlate: "Another plate",
     hoursToday: "Calls by hour, today", hoursPeriod: "Calls by hour of the day, over this period", hoursWeek: "Calls by hour of the day, the last seven days",
-    in100: " in 100", heard: "Heard", firstHeard: "First heard", lastHeard: "Last heard",
+    in100: " in 100", heard: "Heard", lastHeard: "Last heard",
     surest: "Surest identification", usual: "Usual confidence", known: "Known at this station",
     knownDays: n => n === 1 ? "since yesterday" : "for " + n.toLocaleString() + " days",
     family: "Family", order: "Order", standing: "Standing",
@@ -1532,7 +1532,7 @@ const RARITY = t("rarity");
 function renderFacts(sp, info) {
   const f = [[t("heard"), '<dd class="big">' + calls(sp.count) + "</dd>"]];
   const add = (k, v) => { if (v) f.push([k, "<dd>" + esc(v) + "</dd>"]); };
-  add(t("firstHeard"), when(sp.first)); add(t("lastHeard"), when(sp.last));
+  add(t("lastHeard"), when(sp.last));
   if (sp.maxConf) add(t("surest"), pct(sp.maxConf));
   if (sp.avgConf) add(t("usual"), pct(sp.avgConf));
   if (sp.daysKnown) add(t("known"), t("knownDays", sp.daysKnown));
@@ -1635,8 +1635,7 @@ async function loadExtras(sp) {
     }).catch(() => {});
 
     // Every day this bird has been heard at the station: gives the thirty-day trend, the first day heard
-    // in this period and the first day ever. (BirdWeather lists detections newest first and can't be
-    // asked for the oldest, so first heard is a date rather than a time.)
+    // in this period and the first day ever.
     const daily = gql("query($ids:[ID!],$sps:[ID!],$p:InputDuration){dailyDetectionCounts(stationIds:$ids,speciesIds:$sps,period:$p){date counts{speciesId count}}}",
       { ids, sps: [sid], p: bwPeriod("all") }).then(d => {
       const got = {};

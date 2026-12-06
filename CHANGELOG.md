@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The species card no longer has a "First heard" line. Next to "Last heard",
+  and with BirdWeather giving only a date for it, it read as confusing in both
+  languages; how long the species has been known at the station still shows.
+
 - Fixed: some creatures showed as a white rectangle on the collage instead of a
   figure on the page. A plate the creature fills more than half of cannot be cut
   out -- it is a painted scene, not a figure on paper -- so the whole plate is
