@@ -477,3 +477,9 @@ choice no longer in the list (a library drawing since replaced by our own) is
 forgotten. Checked all 71 shown species: every manifest entry has
 `credit_es`; every species has a Wikipedia summary in both es and en (so no
 Spanish card falls back to an English description); build: none undrawn.
+
+## Own drawings of Squirrel Cuckoo (2026-12-05)
+
+Own drawings of a newly heard Squirrel Cuckoo (*Piaya cayana*, PNGs saved
+12-05 18:37) deployed to production (deployment `78312a65`): 73 heard species,
+54 with our own art, none undrawn.
