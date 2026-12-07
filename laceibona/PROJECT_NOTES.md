@@ -6,7 +6,7 @@ the way it is.
 
 **Live site:** https://laceibona-aves.pages.dev
 **Preview branch:** https://test.laceibona-aves.pages.dev
-**Station:** BirdWeather 32084, "BirdNET-Pi - LaCeibona" (type `birdnetpi`, timezone America/Costa_Rica), https://app.birdweather.com/stations/32084
+**Station:** BirdWeather 32084, "BirdNET-Pi - LaCeibona" (type `birdnetpi`, timezone America/Costa_Rica; the type label is misleading: the station is fed by BirdNET-Go, see "Why some detections never reach the site"), https://app.birdweather.com/stations/32084
 **Built on:** Birdsong v0.42 by Ed Stone (MIT), https://github.com/dopeytree/birdsong, upstream commit `c82920c07e1cfd86e987a255ebc639b18d063501`
 
 ---
@@ -38,9 +38,11 @@ What was checked:
   weather at the time, family and order, local seasonal abundance, surest
   identification, "new to the station" notes. "Calls by hour" only covers the
   last seven days. The card no longer shows "first heard" at all.
-- **Not usable directly:** the Raspberry Pi runs BirdNET-Pi, and Birdsong only
-  understands BirdNET-Go or BirdWeather. Reading through BirdWeather (which
-  the Pi already uploads to) is the route.
+- **Not usable directly:** the Raspberry Pi was taken to run BirdNET-Pi (from
+  BirdWeather's station type). **Wrong** (corrected 2026-12-06): it runs only
+  BirdNET-Go, as a Home Assistant add-on, and BirdNET-Go uploads to BirdWeather.
+  Reading through BirdWeather is still the route, because BirdNET-Go's port
+  8080 is closed (its settings API exposes the camera hub password).
 
 Conclusion: feasible on any free static host (GitHub Pages, Netlify,
 Cloudflare Pages). The real gap was the illustrations.
@@ -513,3 +515,82 @@ heard species, 55 with our own art, none undrawn.
 - **Index:** a wrapped name keeps its count on its last line (`last baseline`).
 - Tested with Playwright by shifting detection times; test `94a1a773`,
   production `7d54aedc`.
+
+## Why some detections never reach the site (investigated 2026-12-06)
+
+Prompted by a Black-billed Cuckoo (*Coccyzus erythropthalmus*, 0.90, 2026-12-06
+05:52:50) that BirdNET-Go reported but the site never showed. The site was not
+at fault: it shows exactly what BirdWeather station 32084 holds, and the
+cuckoo is not there (none at the station, ever; `overrideStationFilters:true`
+shows nothing more either).
+
+**Data path:** Cam calle (Reolink) → BirdNET-Go add-on on the HA Pi (BirdNET+
+v3 since 2026-11-28) → BirdWeather upload (`realtime.birdweather`: enabled,
+threshold 0.7, retries 3, first after 30 s, ×2, max 600 s) → station 32084 →
+the site's GraphQL calls. Nothing under 0.7 is uploaded (checked: none was).
+
+**Method:** every BirdNET-Go detection since 2026-11-14 (17,795 rows, read-only
+`sqlite3 -readonly` on `/addon_configs/db21ed7f_birdnet-go/birdnet.db`, tables
+`detections` + `labels`) matched to BirdWeather's 11,267 station detections
+(GraphQL, paged 250 at a time) by species and time (±60 s). BirdWeather names
+resolved through `species(scientificName:)`, which maps synonyms
+(*Strix virgata* → *Ciccaba virgata*, *Botaurus exilis* → *Ixobrychus exilis*,
+*Astur cooperii* → *Accipiter cooperii*). Of 13,378 detections ≥ 0.7, 2,183
+never arrived. Two causes:
+
+1. **Internet off 23:00–05:00 at La Ceibona** (stated by the user): about
+   1,880 of the losses. Almost nothing arrives in those hours (e.g. 02:00–03:00:
+   305 lost, 2 sent); the retries give up after about 3.5 minutes. The night
+   birds bear it: Common Pauraque ~1,590 lost, Pacific Screech-Owl 74 lost /
+   14 sent, Spectacled Owl 30 / 3, also Mottled Owl and Ferruginous Pygmy-Owl.
+2. **BirdWeather refuses some species.** In daytime under v3, 47 species
+   arrive every time, but these never do: Rufous-backed Wren (*Campylorhynchus
+   capistratus*, 221), Northern Tropical Pewee (*Contopus bogotensis*, 5),
+   Cooper's Hawk (*Astur cooperii*, 1, 11-30 06:36), Black-billed Cuckoo (1).
+   The connection was working: around the cuckoo, uploads at 05:50:14 and
+   05:57:34 arrived.
+   - The wren and the pewee have **zero detections from any BirdWeather station
+     in the world** (5 weeks checked), though BirdWeather knows both species
+     (ids 4465, 19736). Both are recent splits that v3 has and BirdNET 2.4
+     lacks (2.4: Rufous-naped Wren, Tropical Pewee). BirdNET-Go labels every
+     upload `algorithm: "2p4"` (`birdnetAlgorithmVersion` in
+     `internal/birdweather/birdweather_client.go`, version 20261122, commit
+     `bda6ce2`), so BirdWeather likely checks against 2.4's species.
+   - The cuckoo and Cooper's Hawk are accepted from other stations (cuckoo:
+     Colombia, probability ~0.005–0.01), and their v3 labels match 2.4's
+     (`Coccyzus erythropthalmus_Black-billed Cuckoo`). Likely cause, **not
+     proven**: BirdWeather's own place/season check. Its BIRDWEATHER
+     probability model gives the cuckoo ~0.0014 and Cooper's Hawk ~0.0095 at
+     9.75 N, 84.75 W in weeks 47–48 (`species{probabilities(model:BIRDWEATHER,
+     ne:, sw:){locations{coords{lat lon} probabilities}}}`). Yet the station
+     stores a Northern Beardless Tyrannulet at 0.03, and other stations have
+     detections at 0.0015, so no simple cutoff could be shown.
+   - BirdNET-Go hides the refusals: when BirdWeather answers "not found",
+     `BirdWeatherAction.Execute` (`internal/analysis/processor/actions_integrations.go`)
+     returns without retrying and logs "BirdWeather upload skipped: species not
+     recognized" at **debug** level only.
+
+**Consequences for the site:** Rufous-backed Wren, a common bird here, can
+never appear; night birds are undercounted; rare visitors (the cuckoo) may be
+missing.
+
+**Not checked, and how to check:** BirdNET-Go's own logs. Docker logs can't be
+read through the SSH add-on (protection mode), and the `diagnostics/journal.jsonl`
+only records boots. The user can run in the HA web terminal
+`ha apps logs db21ed7f_birdnet-go | grep -i birdweather` (older HA: `ha addons
+logs`): an error at 05:52 would mean a failed upload, silence the debug-level
+refusal. For certainty, turn on `realtime.birdweather.debug` /
+`logging.modules.birdweather`; any wren detection would show the refusal
+within a day.
+
+**Possible fixes (none done):**
+- Nights: keep the internet on, or raise BirdNET-Go's retries to outlast six
+  hours. Caution: each queued upload keeps its audio in memory, and a night's
+  backlog could take hundreds of MB on the Pi.
+- Refused species: report to BirdNET-Go (uploads always say "2p4") and
+  BirdWeather. On our side, the site could also read a daily species summary
+  published from BirdNET-Go as a static file (no Worker, no KV), which would
+  bring in the wren, the cuckoo and the night birds.
+
+Working files for this check (temporary): `/tmp/claude-1000/s/849057905251/scratchpad/`
+(`alldet.csv`, `bw_hist.json`, `bng.json`, `bw.py`).
