@@ -594,3 +594,12 @@ within a day.
 
 Working files for this check (temporary): `/tmp/claude-1000/s/849057905251/scratchpad/`
 (`alldet.csv`, `bw_hist.json`, `bng.json`, `bw.py`).
+
+## Own drawings of Barred Antshrike, Baird's Sandpiper; Barn Owl redraw (2026-12-07)
+
+Own drawings of Barred Antshrike (*Thamnophilus doliatus*, PNGs saved 12-07
+16:30) and Baird's Sandpiper (*Calidris bairdii*, 12-07 08:03), and an own
+second Barn Owl plate (`tyto-alba-2`, 12-07 08:26) replacing the library one.
+BirdNET's *Tyto furcata* now maps to *Tyto alba* (`birdnet_aliases.json`).
+Build: 74 heard species, 58 with our own art, none undrawn. Test deployment
+`68f3e86b`.

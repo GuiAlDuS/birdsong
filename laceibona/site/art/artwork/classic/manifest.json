@@ -107,6 +107,18 @@
   "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán. Public domain (CC0).",
   "credit_es": "Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), al estilo de los grabados japoneses kachō-e. Selección y retoque: Guillermo Durán. Dominio público (CC0)."
  },
+ "birds/calidris-bairdii.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán. Public domain (CC0).",
+  "credit_es": "Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), al estilo de los grabados japoneses kachō-e. Selección y retoque: Guillermo Durán. Dominio público (CC0)."
+ },
+ "birds/calidris-bairdii-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán. Public domain (CC0).",
+  "credit_es": "Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), al estilo de los grabados japoneses kachō-e. Selección y retoque: Guillermo Durán. Dominio público (CC0)."
+ },
  "birds/calidris-minutilla.webp": {
   "source": "library",
   "url": "",
@@ -791,6 +803,18 @@
   "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT).",
   "credit_es": "Ilustración kachō-e de la biblioteca AvianVisitors de Teddy Warner y sus colaboradores, vía HABirdDashboard (MIT)."
  },
+ "birds/thamnophilus-doliatus.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán. Public domain (CC0).",
+  "credit_es": "Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), al estilo de los grabados japoneses kachō-e. Selección y retoque: Guillermo Durán. Dominio público (CC0)."
+ },
+ "birds/thamnophilus-doliatus-2.webp": {
+  "source": "laceibona",
+  "url": "",
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán. Public domain (CC0).",
+  "credit_es": "Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), al estilo de los grabados japoneses kachō-e. Selección y retoque: Guillermo Durán. Dominio público (CC0)."
+ },
  "birds/thraupis-episcopus.webp": {
   "source": "laceibona",
   "url": "",
@@ -870,10 +894,10 @@
   "credit_es": "Ilustración kachō-e de la biblioteca AvianVisitors de Teddy Warner y sus colaboradores, vía HABirdDashboard (MIT)."
  },
  "birds/tyto-alba-2.webp": {
-  "source": "library",
+  "source": "laceibona",
   "url": "",
-  "credit": "Kachō-e illustration from Teddy Warner's AvianVisitors library and its contributors, via HABirdDashboard (MIT).",
-  "credit_es": "Ilustración kachō-e de la biblioteca AvianVisitors de Teddy Warner y sus colaboradores, vía HABirdDashboard (MIT)."
+  "credit": "Illustration for La Ceibona generated with AI (Google Gemini 2.5 Flash Image), in the style of Japanese kachō-e woodblock prints. Selection and retouching: Guillermo Durán. Public domain (CC0).",
+  "credit_es": "Ilustración para La Ceibona generada con IA (Google Gemini 2.5 Flash Image), al estilo de los grabados japoneses kachō-e. Selección y retoque: Guillermo Durán. Dominio público (CC0)."
  },
  "birds/zenaida-asiatica.webp": {
   "source": "library",
