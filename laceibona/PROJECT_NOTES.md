@@ -602,4 +602,4 @@ Own drawings of Barred Antshrike (*Thamnophilus doliatus*, PNGs saved 12-07
 second Barn Owl plate (`tyto-alba-2`, 12-07 08:26) replacing the library one.
 BirdNET's *Tyto furcata* now maps to *Tyto alba* (`birdnet_aliases.json`).
 Build: 74 heard species, 58 with our own art, none undrawn. Test deployment
-`68f3e86b`.
+`68f3e86b`, production `aa240dde`.
