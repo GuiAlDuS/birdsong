@@ -603,3 +603,10 @@ second Barn Owl plate (`tyto-alba-2`, 12-07 08:26) replacing the library one.
 BirdNET's *Tyto furcata* now maps to *Tyto alba* (`birdnet_aliases.json`).
 Build: 74 heard species, 58 with our own art, none undrawn. Test deployment
 `68f3e86b`, production `aa240dde`.
+
+## Own drawing of Tropical Screech-Owl (2026-12-09)
+
+Own drawings of Tropical Screech-Owl (*Megascops choliba*, PNGs saved 12-09
+07:15). The station has not heard it yet, so it is ready for when it does
+and is not on the plate yet. Build: 74 heard species, none undrawn; 59
+species with our own art.
