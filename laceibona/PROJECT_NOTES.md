@@ -617,3 +617,10 @@ Own drawings of Turquoise-browed Motmot (*Eumomota superciliosa*, perched and
 in flight, PNGs saved 12-12 13:17). The station has heard it, so it goes on
 the plate with our own art. Build: 75 heard species, none undrawn; 60 species
 with our own art.
+
+## Own drawing of Vermilion Flycatcher (2026-12-12)
+
+Own drawings of Vermilion Flycatcher (*Pyrocephalus rubinus*, two poses, PNGs
+saved 12-12 17:48). The station has heard it, so it goes on the plate with our
+own art. Build: 76 heard species, none undrawn; 61 species with our own art.
+Production deployment `0e0c49fe`.
