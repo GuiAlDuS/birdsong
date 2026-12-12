@@ -610,3 +610,10 @@ Own drawings of Tropical Screech-Owl (*Megascops choliba*, PNGs saved 12-09
 07:15). The station has not heard it yet, so it is ready for when it does
 and is not on the plate yet. Build: 74 heard species, none undrawn; 59
 species with our own art.
+
+## Own drawing of Turquoise-browed Motmot (2026-12-12)
+
+Own drawings of Turquoise-browed Motmot (*Eumomota superciliosa*, perched and
+in flight, PNGs saved 12-12 13:17). The station has heard it, so it goes on
+the plate with our own art. Build: 75 heard species, none undrawn; 60 species
+with our own art.
