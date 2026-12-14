@@ -1634,7 +1634,7 @@ async function loadExtras(sp) {
       const times = bins.map(b => new Date(b.key)).filter(t => !isNaN(t)).sort((a, b) => a - b);
       if (times.length < 2 || times.some((t, i) => i && t - times[i - 1] >= 864e5)) return;   // not hourly after all: leave the chart off
       const h = new Array(24).fill(0);
-      bins.forEach(b => { const l = bwLocal(b.key); if (l.day >= hp.from && l.day <= today && l.hour >= 0 && l.hour < 24) h[l.hour] += b.count; });   // UTC bins start the evening before, at the station
+      bins.forEach(b => { const l = bwLocal(b.key); if (l.day >= hp.from && l.day < hp.to && l.hour >= 0 && l.hour < 24) h[l.hour] += b.count; });   // UTC bins start the evening before, at the station
       renderBars($("#hours"), h, (n, i) => i + ":00, " + calls(n)); $("#dHoursWrap").hidden = false;
       if (!short) $("#dHoursLabel").textContent = t("hoursWeek");
     }).catch(() => {});
