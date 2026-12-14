@@ -770,11 +770,16 @@ async function gql(query, variables, ms) {
   return j.data || {};
 }
 
-/* Dates for a period. "to" is tomorrow so today is included whether BirdWeather treats it as inclusive or not. */
+/* Dates for a period. "to" is tomorrow so today is included whether BirdWeather treats it as inclusive or not.
+   La Ceibona: the days are the station's own, counted in its timezone, and BirdWeather is told so. Without
+   the timezone it reads the dates as UTC, and "today" at a station six hours behind began at 18:00 the day before. */
 function bwPeriod(p) {
-  const to = ymd(daysAgo(-1));
-  if (p === "all") return { from: BW.since || "2015-01-01", to };
-  return { from: ymd(p === "today" ? new Date() : daysAgo(p === "week" ? 6 : 29)), to };
+  const today = bwLocal(new Date()).day;
+  const shift = n => { const d = new Date(today + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const tz = BW.tz ? { timezone: BW.tz } : {};
+  const to = shift(1);
+  if (p === "all") return { from: BW.since || "2015-01-01", to, ...tz };
+  return { from: p === "today" ? today : shift(p === "week" ? -6 : -29), to, ...tz };
 }
 
 /* Wall-clock date and time at the station, read straight from its timestamp, e.g. "2026-11-10T07:12:03-06:00". */
