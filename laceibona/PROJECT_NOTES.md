@@ -624,3 +624,10 @@ Own drawings of Vermilion Flycatcher (*Pyrocephalus rubinus*, two poses, PNGs
 saved 12-12 17:48). The station has heard it, so it goes on the plate with our
 own art. Build: 76 heard species, none undrawn; 61 species with our own art.
 Production deployment `0e0c49fe`.
+
+## Own drawing of Caspian Tern (2026-12-14)
+
+Own drawings of Caspian Tern (*Hydroprogne caspia*, perched and in flight, PNGs
+saved 12-14 05:51). The station has heard it, so it goes on the plate with our
+own art. Build: 77 heard species, none undrawn; 62 species with our own art.
+Production deployment `e2d3a7d4`.
