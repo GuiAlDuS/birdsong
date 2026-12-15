@@ -643,3 +643,10 @@ our own art.
 
 Both poses of Laughing Falcon / guaco (*Herpetotheres cachinnans*, perched and
 in flight) were redrawn (PNGs saved 12-15 06:21) and replace the 12-03 drawings.
+
+## Own drawing of White-lored Gnatcatcher (2026-12-15)
+
+Own drawings of White-lored Gnatcatcher (*Polioptila bilineata*, two poses,
+PNGs saved 12-15 07:55). The station has now heard it, so it goes on the plate
+with our own art. Build: 79 heard species, none undrawn; 64 species with our
+own art.
