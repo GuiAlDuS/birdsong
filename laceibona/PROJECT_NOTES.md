@@ -631,3 +631,10 @@ Own drawings of Caspian Tern (*Hydroprogne caspia*, perched and in flight, PNGs
 saved 12-14 05:51). The station has heard it, so it goes on the plate with our
 own art. Build: 77 heard species, none undrawn; 62 species with our own art.
 Production deployment `e2d3a7d4`.
+
+## Own drawing of White-necked Puffbird (2026-12-15)
+
+Own drawings of White-necked Puffbird (*Notharchus hyperrhynchus*, perched and
+in flight, PNGs saved 12-15 06:10). The station has heard it, so it goes on the
+plate with our own art. Build: 78 heard species, none undrawn; 63 species with
+our own art.
