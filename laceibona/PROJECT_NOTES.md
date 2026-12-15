@@ -638,3 +638,8 @@ Own drawings of White-necked Puffbird (*Notharchus hyperrhynchus*, perched and
 in flight, PNGs saved 12-15 06:10). The station has heard it, so it goes on the
 plate with our own art. Build: 78 heard species, none undrawn; 63 species with
 our own art.
+
+## Redrawn Laughing Falcon (2026-12-15)
+
+Both poses of Laughing Falcon / guaco (*Herpetotheres cachinnans*, perched and
+in flight) were redrawn (PNGs saved 12-15 06:21) and replace the 12-03 drawings.
