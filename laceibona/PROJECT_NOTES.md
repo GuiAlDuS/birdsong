@@ -650,3 +650,11 @@ Own drawings of White-browed Gnatcatcher (*Polioptila bilineata*, two poses,
 PNGs saved 12-15 07:55). The station has now heard it, so it goes on the plate
 with our own art. Build: 79 heard species, none undrawn; 64 species with our
 own art.
+
+## Own drawing of Broad-billed Motmot (2026-12-17)
+
+Own drawings of Broad-billed Motmot / momoto piquiancho (*Electron
+platyrhynchum*, two poses, PNGs saved 12-17 05:51). The same build picked up
+Common Yellowthroat (*Geothlypis trichas*), newly heard, with library art.
+Build: 82 heard species, 65 species with our own art; not drawn: Common
+Potoo (*Nyctibius griseus*), no drawing anywhere yet.
