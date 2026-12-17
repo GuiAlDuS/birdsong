@@ -658,3 +658,15 @@ platyrhynchum*, two poses, PNGs saved 12-17 05:51). The same build picked up
 Common Yellowthroat (*Geothlypis trichas*), newly heard, with library art.
 Build: 82 heard species, 65 species with our own art; not drawn: Common
 Potoo (*Nyctibius griseus*), no drawing anywhere yet.
+
+## Own drawing of Common Potoo (2026-12-17)
+
+Common Potoo / nictibio común (*Nyctibius griseus*), the last heard species
+with no drawing, generated with the HA pipeline at the user's request
+(`pregen.py`, note in `species-notes.json`; five images and one edit, about
+US$0.25). Perched: round 2 kept (side view on a snag, yellow eye; the
+breast spots are drop-shaped rather than mottled, feet show). Flight: round 3,
+retouched with `retocar_arte.py` to remove a foot and a black throat patch
+(the retouch also smoothed the body plumage). Preview
+`HomeAssistant/Aves/arte/nictibio_comun_v2.png`. Build: 82 heard species, none
+undrawn; 66 species with our own art.
