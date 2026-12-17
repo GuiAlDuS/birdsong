@@ -661,7 +661,7 @@ Potoo (*Nyctibius griseus*), no drawing anywhere yet.
 
 ## Own drawing of Common Potoo (2026-12-17)
 
-Common Potoo / nictibio urutaú (*Nyctibius griseus*), the last heard species
+Common Potoo / nictibio común, popularly pájaro estaca or pájaro palo (*Nyctibius griseus*), the last heard species
 with no drawing, generated with the HA pipeline at the user's request
 (`pregen.py`, note in `species-notes.json`; five images and one edit, about
 US$0.25). Perched: round 2 kept (side view on a snag, yellow eye; the
