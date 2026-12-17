@@ -653,7 +653,7 @@ own art.
 
 ## Own drawing of Broad-billed Motmot (2026-12-17)
 
-Own drawings of Broad-billed Motmot / momoto piquiancho (*Electron
+Own drawings of Broad-billed Motmot / momoto picoancho (*Electron
 platyrhynchum*, two poses, PNGs saved 12-17 05:51). The same build picked up
 Common Yellowthroat (*Geothlypis trichas*), newly heard, with library art.
 Build: 82 heard species, 65 species with our own art; not drawn: Common
