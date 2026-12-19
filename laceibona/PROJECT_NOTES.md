@@ -670,3 +670,16 @@ retouched with `retocar_arte.py` to remove a foot and a black throat patch
 (the retouch also smoothed the body plumage). Preview
 `HomeAssistant/Aves/arte/nictibio_comun_v2.png`. Build: 82 heard species, none
 undrawn; 66 species with our own art.
+
+## Own drawing of Green Ibis (2026-12-19)
+
+Green Ibis / ibis verde (*Mesembrinibis cayennensis*, two poses, PNGs saved
+12-19), first heard at 02:48 the same night, drawn with the HA pipeline at the
+user's request (four images and one blank edit, about US$0.20; details and
+flaws in `HomeAssistant/Aves/HA_AVES.md`, 2026-12-19). Perched: round 1,
+retouched to a dull grey face and smooth nape; lighter olive than the real
+bird. Flight: round 2 with the trailing leg and foot painted out by hand. Preview
+`HomeAssistant/Aves/arte/ibis_verde_v1.png`. Build: 83 heard species, none
+undrawn; 67 species with our own art. Deployed `test` (`ad62a448`, checked in
+headless Firefox: on the plate, "Ibis Verde" in the index), then `main`
+(`33e7af68`); the served WebP matches the local build. CC0 repo updated.
