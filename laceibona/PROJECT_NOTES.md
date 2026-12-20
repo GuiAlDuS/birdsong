@@ -683,3 +683,16 @@ bird. Flight: round 2 with the trailing leg and foot painted out by hand. Previe
 undrawn; 67 species with our own art. Deployed `test` (`ad62a448`, checked in
 headless Firefox: on the plate, "Ibis Verde" in the index), then `main`
 (`33e7af68`); the served WebP matches the local build. CC0 repo updated.
+
+## Own drawings of Rufous-collared Sparrow and Rufous Nightjar (2026-12-19, evening)
+
+Rufous-collared Sparrow / chingolo (*Zonotrichia capensis*) and Rufous
+Nightjar / chotacabras rojizo (*Antrostomus rufus*), two poses each, drawn with
+the HA pipeline at the user's request after BirdNET-Go on the HA Pi heard them
+(six images and one edit, about US$0.28; details and flaws in
+`HomeAssistant/Aves/HA_AVES.md`, 2026-12-19 evening). Previews
+`HomeAssistant/Aves/arte/chingolo_v2.png`, `HomeAssistant/Aves/arte/chotacabras_rojizo_v2.png`.
+Build: 84 heard species, none undrawn; 69 species with our own art. Deployed
+`test` (`44d3e5a1`), then `main` (`746f75f5`; the first try stopped on a DNS
+failure fetching BirdWeather, nothing uploaded); the served WebPs match the
+local build. CC0 repo: commit `2128521`.
