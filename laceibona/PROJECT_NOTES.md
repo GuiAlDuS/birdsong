@@ -696,3 +696,16 @@ Build: 84 heard species, none undrawn; 69 species with our own art. Deployed
 `test` (`44d3e5a1`), then `main` (`746f75f5`; the first try stopped on a DNS
 failure fetching BirdWeather, nothing uploaded); the served WebPs match the
 local build. CC0 repo: commit `2128521`.
+
+## Own drawing of Melodious Blackbird (2026-12-22)
+
+Melodious Blackbird / tordo cantor (*Dives dives*), two poses, drawn with the HA
+pipeline at the user's request after BirdNET-Go on the HA Pi heard it (four
+images and two edits, about US$0.24; details and flaws in
+`HomeAssistant/Aves/HA_AVES.md`, 2026-12-22). Preview
+`HomeAssistant/Aves/arte/sargento_v2.png`. Build: 85 heard species, none
+undrawn; 70 species with our own art. Deployed `test` (`6e01071b`, checked in
+headless Firefox: perched on the Siete días plate, "Tordo Cantor" in the index),
+then `main` (`45b60449`); the served WebPs match the local build (the first
+check straight after the deploy differed, a few seconds later both matched).
+CC0 repo updated.
