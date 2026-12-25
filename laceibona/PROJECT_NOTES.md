@@ -709,3 +709,14 @@ headless Firefox: perched on the Siete días plate, "Tordo Cantor" in the index)
 then `main` (`45b60449`); the served WebPs match the local build (the first
 check straight after the deploy differed, a few seconds later both matched).
 CC0 repo updated.
+
+## Baltimore Oriole added from the library (2026-12-25)
+
+Baltimore Oriole / bolsero norteño (*Icterus galbula*), first heard 2026-12-25
+06:53 (one detection, 0.81, v3). No new drawing: the AvianVisitors library has
+a correct one (black hood, orange body; feet show, tail a bit long), and
+`build_art.py` only takes library art for species already heard, so a rebuild
+was all it needed. Build: 86 heard species, none undrawn. Deployed `test`
+(`730bbc12`, checked in headless Firefox: on the Siete días plate, "Bolsero
+Norteño" in the index), then `main` (`924f41f5`); the served WebPs match the
+local build.
